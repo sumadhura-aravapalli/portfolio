@@ -3,286 +3,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0B1020">
 <title>Aravapalli Sumadhura — Execution Systems for AI Data Programs</title>
-<meta name="description" content="AI data program manager — evaluation rubrics, ground truth definition, annotation quality and inter-annotator agreement, staged QC, contributor training and audit sampling. VLM, RLHF, SFT, RAG and computer-use agent programs from 15-sample pilots to 200,000-annotation production runs. Hyderabad, India.">
-<meta name="keywords" content="AI data program manager, data operations, annotation quality, evaluation rubric design, ground truth, inter-annotator agreement, golden set calibration, RLHF, SFT, RAG, VLM, human-in-the-loop, data labeling program management, Hyderabad, India">
+<meta name="description" content="AI data program manager. Ground truth definition, evaluation rubrics, inter-annotator agreement, staged quality control, contributor training and audit sampling. VLM, RLHF, SFT, RAG, adversarial multi-turn evaluation and computer-use agent programs, from 15-sample pilots to 200,000-annotation production runs. Hyderabad, India.">
+<meta name="keywords" content="AI data program manager, data operations, annotation quality, evaluation rubric design, ground truth, inter-annotator agreement, golden set calibration, defect rate, RLHF, SFT, RAG, VLM, adversarial evaluation, prompt engineering datasets, human-in-the-loop, data labeling program management, Hyderabad, India">
 <link rel="canonical" href="https://sumadhura-aravapalli.github.io/portfolio/">
-
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://sumadhura-aravapalli.github.io/portfolio/">
 <meta property="og:title" content="Aravapalli Sumadhura — AI Data Program Management">
-<meta property="og:description" content="Evaluation systems, ground truth and annotation quality at scale. From 15-sample research pilots to 200,000-annotation production runs.">
+<meta property="og:description" content="Ground truth, evaluation rubrics and annotation quality at scale. From 15-sample research pilots to 200,000-annotation production runs.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aravapalli Sumadhura — AI Data Program Management">
-<meta name="twitter:description" content="Evaluation systems, ground truth and annotation quality at scale. From 15-sample research pilots to 200,000-annotation production runs.">
+<meta name="twitter:description" content="Ground truth, evaluation rubrics and annotation quality at scale.">
 <meta name="author" content="Aravapalli Sumadhura">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300..600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* paper — cool grey-green engineering pad, not warm cream */
-  --paper:#EAEAE3;
-  --card:#F2F2EC;
-  --card-2:#E3E3DA;
-  --ink:#15171A;
-  --ink-2:#41464B;
-  --ink-3:#787D80;
-  --ink-4:#9A9E9C;
-  --rule:#CFCFC5;
-  --rule-2:#B4B5A9;
+  --void:#070A12;
+  --base:#0B1020;
+  --panel:#111829;
+  --panel-2:#161F34;
+  --edge:rgba(120,165,235,.16);
+  --edge-2:rgba(120,165,235,.30);
+  --text:#DEE6F5;
+  --text-2:#A3B2CE;
+  --text-3:#7486A8;
+  --text-4:#55688C;
 
-  /* four muted hues. each encodes a capability, never decoration. */
-  --research:#1E4E8C;
-  --production:#A8471F;
-  --systems:#3E6B57;
-  --pilot:#6B4E9E;
+  --beam:#4FA8FF;
+  --beam-soft:#8CC8FF;
+  --beam-dim:rgba(79,168,255,.20);
 
-  --signal:#A8471F;   /* the reviewer's pen */
-  --gut:132px;        /* clause-number gutter */
+  --research:#4FA8FF;
+  --production:#F0A93C;
+  --systems:#3FD3A8;
+  --pilot:#A98BF5;
+
+  --gut:132px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
-  margin:0; background:var(--paper); color:var(--ink);
-  font-family:'Newsreader',Georgia,serif; font-size:17.5px; line-height:1.62;
-  font-optical-sizing:auto; -webkit-font-smoothing:antialiased;
-  overflow-x:hidden;
+  margin:0; background:var(--base); color:var(--text);
+  font-family:'Source Serif 4',Georgia,serif; font-size:17.5px; line-height:1.66;
+  font-optical-sizing:auto; -webkit-font-smoothing:antialiased; overflow-x:hidden;
 }
-/* faint ruled-pad texture — the surface the spec is written on */
+/* instrument grid — the surface the readings sit on */
 body::before{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.32;
-  background-image:linear-gradient(var(--rule) 1px,transparent 1px);
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:linear-gradient(rgba(120,165,235,.07) 1px,transparent 1px);
   background-size:100% 34px;
-  mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 10%,#000 90%,transparent);
 }
-h1,h2,h3{margin:0; font-family:'Familjen Grotesk',system-ui,sans-serif; font-weight:600; letter-spacing:-.022em; line-height:1.08;}
+h1,h2,h3{margin:0; font-family:'Familjen Grotesk',system-ui,sans-serif; font-weight:600;
+  letter-spacing:-.022em; line-height:1.08}
 p{margin:0}
 a{color:inherit}
-:focus-visible{outline:2px solid var(--signal); outline-offset:3px}
+:focus-visible{outline:2px solid var(--beam); outline-offset:3px}
 .mono{font-family:'IBM Plex Mono',monospace}
 .wrap{max-width:1000px; margin:0 auto; padding:0 28px; position:relative; z-index:1}
-
 .tag{font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:500;
-     letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3)}
+  letter-spacing:.14em; text-transform:uppercase; color:var(--text-3)}
 
-/* ═══════ clause rail (desktop nav) ═══════ */
+/* ── rail ── */
 .rail{position:fixed; left:calc(50% - 648px); width:132px; top:50%; transform:translateY(-50%); z-index:60;
-      display:flex; flex-direction:column; gap:1px}
+  display:flex; flex-direction:column; gap:1px}
 .rail a{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.1em; text-decoration:none;
-        color:var(--ink-4); padding:5px 0; display:flex; gap:9px; align-items:center; white-space:nowrap; transition:color .2s}
-.rail a i{width:14px; height:1px; background:var(--rule-2); transition:width .22s, background .22s}
-.rail a:hover, .rail a.on{color:var(--ink)}
-.rail a.on i{width:28px; background:var(--signal)}
+  color:var(--text-4); padding:5px 0; display:flex; gap:9px; align-items:center; white-space:nowrap; transition:color .2s}
+.rail a i{width:14px; height:1px; background:var(--edge-2); transition:width .22s, background .22s, box-shadow .22s}
+.rail a:hover,.rail a.on{color:var(--text)}
+.rail a.on i{width:28px; background:var(--beam); box-shadow:0 0 8px rgba(79,168,255,.8)}
 @media(max-width:1340px){.rail{display:none}}
 
-/* ═══════ masthead ═══════ */
-.top{padding:56px 0 0}
+/* ── masthead ── */
+.top{padding:52px 0 0}
 .mast{display:flex; justify-content:space-between; align-items:flex-start; gap:24px; flex-wrap:wrap;
-      border-bottom:1.5px solid var(--ink); padding-bottom:13px}
-.mast .who{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:.02em; text-transform:uppercase}
-.mast .doc{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em; color:var(--ink-3); text-transform:uppercase}
+  border-bottom:1px solid var(--edge-2); padding-bottom:13px}
+.mast .who{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:15px;
+  letter-spacing:.02em; text-transform:uppercase}
+.mnav{display:flex; gap:20px; flex-wrap:wrap; font-family:'IBM Plex Mono',monospace; font-size:10.5px;
+  letter-spacing:.12em; text-transform:uppercase}
+.mnav a,.mnav button{background:none; border:0; padding:0; cursor:pointer; color:var(--text-3);
+  text-decoration:none; font:inherit; transition:color .18s}
+.mnav a:hover,.mnav button:hover{color:var(--beam)}
 
-.hero{padding:64px 0 0}
+.hero{padding:62px 0 0}
 .hero h1{font-size:clamp(35px,6.6vw,72px); max-width:15ch; font-weight:600}
-.hero h1 .mark{position:relative; white-space:nowrap; color:var(--signal)}
-.hero h1 .mark::after{content:""; position:absolute; left:-1%; right:-1%; bottom:.1em; height:3px;
-  background:var(--signal); opacity:.32; transform:scaleX(0); transform-origin:left;
-  animation:underline 1s cubic-bezier(.16,.8,.3,1) .5s forwards}
-@keyframes underline{to{transform:scaleX(1)}}
-.hero .lede{margin-top:30px; max-width:60ch; font-size:20px; color:var(--ink-2); line-height:1.58}
-.hero .lede em{font-style:italic; color:var(--ink)}
+.hero h1 .mark{position:relative; white-space:nowrap; color:var(--beam-soft)}
+.hero h1 .mark::after{content:""; position:absolute; left:-1%; right:-1%; bottom:.09em; height:3px;
+  background:var(--beam); box-shadow:0 0 14px rgba(79,168,255,.9); transform:scaleX(0); transform-origin:left;
+  animation:ul 1s cubic-bezier(.16,.8,.3,1) .5s forwards}
+@keyframes ul{to{transform:scaleX(1)}}
+.hero .lede{margin-top:30px; max-width:60ch; font-size:19px; color:var(--text-2); line-height:1.62}
+.hero .lede em{font-style:italic; color:var(--text)}
 
-/* spec-header table */
-.specbar{margin-top:44px; border-top:1px solid var(--rule-2); border-bottom:1px solid var(--rule-2);
-         display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule)}
-.specbar div{background:var(--paper); padding:14px 0 15px}
+.specbar{margin-top:44px; border-top:1px solid var(--edge); border-bottom:1px solid var(--edge);
+  display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--edge)}
+.specbar div{background:var(--base); padding:14px 0 15px}
 .specbar dt{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.13em;
-            text-transform:uppercase; color:var(--ink-4); margin-bottom:6px}
-.specbar dd{margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:500; font-size:14.5px; letter-spacing:-.005em}
+  text-transform:uppercase; color:var(--text-4); margin-bottom:6px}
+.specbar dd{margin:0; font-family:'Familjen Grotesk',sans-serif; font-weight:500; font-size:14.5px}
 .specbar div:not(:first-child){padding-left:18px}
+.specbar dd.lit{color:var(--beam-soft)}
 @media(max-width:760px){.specbar{grid-template-columns:1fr 1fr} .specbar div:nth-child(odd){padding-left:0}
   .specbar div:nth-child(even){padding-left:14px} .specbar dd{font-size:13px}}
 
-/* ═══════ clause sections ═══════ */
-section{padding:96px 0 0}
+/* ── clause sections ── */
+section{padding:94px 0 0}
 .clause{display:grid; grid-template-columns:var(--gut) 1fr; gap:0}
-.cnum{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--signal);
-      padding-top:9px; font-weight:500}
+.cnum{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em; color:var(--beam);
+  padding-top:9px; font-weight:500}
 .cbody{min-width:0}
-.chead{border-bottom:1.5px solid var(--ink); padding-bottom:11px; display:flex;
-       align-items:baseline; justify-content:space-between; gap:18px; flex-wrap:wrap}
+.chead{border-bottom:1px solid var(--edge-2); padding-bottom:11px; display:flex;
+  align-items:baseline; justify-content:space-between; gap:18px; flex-wrap:wrap}
 .chead h2{font-size:27px}
-.sintro{max-width:64ch; color:var(--ink-2); margin-top:20px; font-size:17.5px}
+.sintro{max-width:64ch; color:var(--text-2); margin-top:20px; font-size:17.5px}
 @media(max-width:820px){.clause{grid-template-columns:1fr} .cnum{padding-top:0; margin-bottom:10px}}
 
-/* ═══════ 1.0 operating range instrument ═══════ */
-.instr{margin-top:30px; border:1px solid var(--rule-2); background:var(--card)}
+/* ── 1.0 instrument ── */
+.instr{margin-top:30px; border:1px solid var(--edge); background:var(--panel)}
 .instr-top{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;
-           padding:15px 22px 0}
+  padding:15px 22px 0}
 .instr-top h3{font-size:14.5px; font-weight:600}
 .track{position:relative; height:96px; margin:8px 30px 0}
-.rail-line{position:absolute; left:0; right:0; top:46px; height:1.5px; background:var(--rule-2); transform-origin:left}
+.rail-line{position:absolute; left:0; right:0; top:46px; height:1px; background:var(--edge-2); transform-origin:left}
 .rail-line.draw{animation:draw 1s cubic-bezier(.16,.8,.3,1) both}
 @keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .tick{position:absolute; top:54px; transform:translateX(-50%); text-align:center}
-.tick i{display:block; width:1px; height:8px; background:var(--rule-2); margin:0 auto 7px}
-.tick span{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-4); letter-spacing:.06em}
-.node{position:absolute; top:46px; transform:translate(-50%,-50%); width:13px; height:13px; border-radius:50%;
-      border:2.5px solid var(--card); background:var(--c); cursor:pointer; padding:0;
-      transition:transform .2s cubic-bezier(.2,.9,.3,1.4), box-shadow .2s}
+.tick i{display:block; width:1px; height:8px; background:var(--edge-2); margin:0 auto 7px}
+.tick span{font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--text-4); letter-spacing:.06em}
+.node{position:absolute; top:46px; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%;
+  border:2px solid var(--panel); background:var(--c); cursor:pointer; padding:0;
+  transition:transform .2s cubic-bezier(.2,.9,.3,1.4), box-shadow .2s}
 .node::after{content:""; position:absolute; inset:-12px; border-radius:50%}
-.node:hover,.node:focus-visible,.node.on{transform:translate(-50%,-50%) scale(1.45);
-      box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 22%,transparent)}
+.node:hover,.node:focus-visible,.node.on{transform:translate(-50%,-50%) scale(1.5);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 24%,transparent), 0 0 16px color-mix(in srgb,var(--c) 70%,transparent)}
 .node.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.5) both}
 @keyframes pop{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}
-.readout{border-top:1px solid var(--rule); margin:4px 0 0; padding:17px 22px 19px;
-         display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:start; min-height:88px}
+.readout{border-top:1px solid var(--edge); margin:4px 0 0; padding:17px 22px 19px;
+  display:grid; grid-template-columns:auto 1fr; gap:24px; align-items:start; min-height:88px}
 .readout .vol{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:30px; line-height:1;
-              color:var(--ro,var(--ink)); white-space:nowrap; letter-spacing:-.03em; transition:color .2s}
+  color:var(--ro,var(--text)); white-space:nowrap; letter-spacing:-.03em; transition:color .2s}
 .readout .vol small{display:block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; font-weight:400;
-                    letter-spacing:.11em; text-transform:uppercase; color:var(--ink-4); margin-top:9px}
+  letter-spacing:.11em; text-transform:uppercase; color:var(--text-4); margin-top:9px}
 .readout .rname{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:16px}
-.readout .rtxt{color:var(--ink-2); font-size:15.5px; margin-top:4px; max-width:60ch; line-height:1.5}
+.readout .rtxt{color:var(--text-2); font-size:15.5px; margin-top:4px; max-width:60ch; line-height:1.5}
 @media(max-width:640px){.track{margin:8px 22px 0} .readout{grid-template-columns:1fr; gap:12px; padding:15px 18px}
   .tick.sm{display:none}}
 
-/* evidence strip */
-.evid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--rule);
-      border:1px solid var(--rule-2); border-top:0; margin-top:0}
-.ev{background:var(--card); padding:17px 20px}
+.evid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--edge);
+  border:1px solid var(--edge); border-top:0}
+.ev{background:var(--panel); padding:17px 20px}
 .ev b{display:block; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:21px;
-      letter-spacing:-.025em; line-height:1.15}
-.ev b i{font-style:normal; color:var(--ink-4); font-weight:400; padding:0 2px}
-.ev span{display:block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--ink-3);
-         text-transform:uppercase; letter-spacing:.1em; margin-top:9px; line-height:1.65}
+  letter-spacing:-.025em; line-height:1.15}
+.ev.key b{color:var(--beam-soft); text-shadow:0 0 22px rgba(79,168,255,.45)}
+.ev b i{font-style:normal; color:var(--text-4); font-weight:400; padding:0 2px}
+.ev span{display:block; font-family:'IBM Plex Mono',monospace; font-size:9.5px; color:var(--text-3);
+  text-transform:uppercase; letter-spacing:.1em; margin-top:9px; line-height:1.65}
 @media(max-width:820px){.evid{grid-template-columns:1fr 1fr}}
 
-/* ═══════ 2.0 the seam ═══════ */
+/* ── 2.0 seam ── */
 .seam{margin-top:32px; display:grid; grid-template-columns:1fr 38px 1fr 38px 1fr; align-items:stretch}
-.sn{border:1px solid var(--rule-2); background:var(--card); padding:19px 20px 21px}
+.sn{border:1px solid var(--edge); background:var(--panel); padding:19px 20px 21px}
 .sn .k{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.12em;
-       text-transform:uppercase; color:var(--ink-4); margin-bottom:11px}
+  text-transform:uppercase; color:var(--text-4); margin-bottom:11px}
 .sn .v{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:16.5px; line-height:1.25}
-.sn .d{font-size:15px; color:var(--ink-2); margin-top:9px; line-height:1.5}
-.sn.mid{border-color:var(--ink); background:var(--ink); color:var(--card)}
-.sn.mid .k{color:var(--signal)}
-.sn.mid .d{color:#C6C7C0}
-.sarr{display:grid; place-items:center; color:var(--rule-2); font-family:'IBM Plex Mono',monospace; font-size:15px}
+.sn .d{font-size:15px; color:var(--text-2); margin-top:9px; line-height:1.5}
+.sn.mid{border-color:rgba(79,168,255,.5); background:var(--panel-2);
+  box-shadow:0 0 0 1px rgba(79,168,255,.16), 0 0 34px rgba(79,168,255,.13)}
+.sn.mid .k{color:var(--beam)}
+.sn.mid .v{color:var(--beam-soft)}
+.sarr{display:grid; place-items:center; color:var(--text-4); font-family:'IBM Plex Mono',monospace; font-size:15px}
 @media(max-width:780px){.seam{grid-template-columns:1fr} .sarr{height:30px; transform:rotate(90deg)}}
 
-.axioms{margin-top:34px; border-top:1px solid var(--rule-2)}
-.ax{display:grid; grid-template-columns:26px 1fr; gap:16px; padding:17px 0; border-bottom:1px solid var(--rule)}
-.ax .n{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--signal); padding-top:6px}
-.ax p{font-size:17.5px; line-height:1.5}
-.ax p em{font-style:italic}
+.axioms{margin-top:34px; border-top:1px solid var(--edge)}
+.ax{display:grid; grid-template-columns:26px 1fr; gap:16px; padding:17px 0; border-bottom:1px solid var(--edge)}
+.ax .n{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--beam); padding-top:6px}
+.ax p{font-size:17.5px; line-height:1.5; color:var(--text-2)}
+.ax p em{font-style:italic; color:var(--text)}
 
-/* ═══════ 3.0 programs ═══════ */
+/* ── 3.0 programs ── */
 .lenses{display:flex; flex-wrap:wrap; gap:7px; margin-top:26px}
 .lens{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.05em; cursor:pointer;
-      background:transparent; color:var(--ink-2); border:1px solid var(--rule-2);
-      padding:7px 13px; display:inline-flex; align-items:center; gap:8px; transition:.16s}
-.lens i{width:7px; height:7px; border-radius:50%; background:var(--c,var(--ink-4))}
-.lens:hover{border-color:var(--c,var(--ink)); color:var(--ink)}
-.lens[aria-pressed="true"]{background:var(--ink); color:var(--card); border-color:var(--ink); font-weight:500}
+  background:transparent; color:var(--text-2); border:1px solid var(--edge);
+  padding:7px 13px; display:inline-flex; align-items:center; gap:8px; transition:.16s}
+.lens i{width:7px; height:7px; border-radius:50%; background:var(--c,var(--text-4))}
+.lens:hover{border-color:var(--c,var(--beam)); color:var(--text)}
+.lens[aria-pressed="true"]{background:var(--panel-2); color:var(--text); border-color:var(--beam);
+  box-shadow:0 0 0 1px rgba(79,168,255,.28)}
 .lens .n{opacity:.5}
 
-.entries{margin-top:20px; border-top:1px solid var(--rule-2)}
-.entry{border-bottom:1px solid var(--rule); position:relative}
+.entries{margin-top:20px; border-top:1px solid var(--edge-2)}
+.entry{border-bottom:1px solid var(--edge); position:relative}
 .entry::before{content:""; position:absolute; left:0; top:0; bottom:0; width:0; background:var(--c); transition:width .2s}
-.entry:hover::before,.entry[data-open="true"]::before{width:3px}
+.entry:hover::before,.entry[data-open="true"]::before{width:2px; box-shadow:0 0 12px color-mix(in srgb,var(--c) 65%,transparent)}
 .entry[hidden]{display:none}
 .ehead{width:100%; text-align:left; background:none; border:0; cursor:pointer; font:inherit; color:inherit;
-       padding:20px 6px 21px 18px; display:flex; gap:18px; align-items:flex-start; transition:padding .2s}
+  padding:20px 6px 21px 18px; display:flex; gap:18px; align-items:flex-start; transition:padding .2s}
 .entry:hover .ehead,.entry[data-open="true"] .ehead{padding-left:24px}
 .emeta{flex:1; min-width:0}
 .echips{display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-bottom:8px}
 .chip{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase;
-      border:1px solid var(--rule-2); padding:3px 8px; color:var(--ink-3)}
-.chip.kind{border-color:var(--c); color:var(--c)}
-.chip.vol{border-color:transparent; background:var(--card-2); color:var(--ink-2)}
+  border:1px solid var(--edge); padding:3px 8px; color:var(--text-3)}
+.chip.kind{border-color:color-mix(in srgb,var(--c) 55%,transparent); color:var(--c)}
+.chip.vol{border-color:transparent; background:var(--panel-2); color:var(--text-2)}
 .etitle{display:block; font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:20.5px;
-        letter-spacing:-.022em; transition:color .18s}
+  letter-spacing:-.022em; transition:color .18s}
 .entry:hover .etitle{color:var(--c)}
-.esum{display:block; color:var(--ink-2); font-size:16px; margin-top:6px; max-width:66ch; line-height:1.5}
-.tog{flex-shrink:0; width:24px; height:24px; border:1px solid var(--rule-2); border-radius:50%;
-     display:grid; place-items:center; color:var(--c); font-family:'IBM Plex Mono',monospace;
-     font-size:13px; line-height:1; margin-top:3px; transition:.24s}
-.entry[data-open="true"] .tog{transform:rotate(135deg); background:var(--c); color:var(--card); border-color:var(--c)}
+.esum{display:block; color:var(--text-2); font-size:16px; margin-top:6px; max-width:66ch; line-height:1.5}
+.tog{flex-shrink:0; width:24px; height:24px; border:1px solid var(--edge-2); border-radius:50%;
+  display:grid; place-items:center; color:var(--c); font-family:'IBM Plex Mono',monospace;
+  font-size:13px; line-height:1; margin-top:3px; transition:.24s}
+.entry[data-open="true"] .tog{transform:rotate(135deg); background:var(--c); color:var(--void); border-color:var(--c)}
 .ebody{max-height:0; overflow:hidden; transition:max-height .34s cubic-bezier(.3,.8,.35,1)}
 .einner{margin:0; padding:2px 6px 26px 18px}
-.fld{display:grid; grid-template-columns:120px 1fr; gap:20px; padding:11px 0; border-top:1px solid var(--rule)}
+.fld{display:grid; grid-template-columns:120px 1fr; gap:20px; padding:11px 0; border-top:1px solid var(--edge)}
 .fld dt{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.11em; text-transform:uppercase;
-        color:var(--ink-4); padding-top:6px}
-.fld dd{margin:0; font-size:16.5px; line-height:1.6; color:var(--ink-2)}
+  color:var(--text-4); padding-top:6px}
+.fld dd{margin:0; font-size:16.5px; line-height:1.6; color:var(--text-2)}
 .fld.pri dt{color:var(--c)}
-.fld.pri dd{font-family:'Familjen Grotesk',sans-serif; font-weight:500; font-size:16.5px; color:var(--ink); letter-spacing:-.008em; line-height:1.45}
+.fld.pri dd{font-family:'Familjen Grotesk',sans-serif; font-weight:500; font-size:16.5px; color:var(--text);
+  letter-spacing:-.008em; line-height:1.45}
 @media(max-width:680px){.fld{grid-template-columns:1fr; gap:5px}}
-.empty{padding:26px 18px; color:var(--ink-4); font-family:'IBM Plex Mono',monospace; font-size:11.5px}
+.empty{padding:26px 18px; color:var(--text-4); font-family:'IBM Plex Mono',monospace; font-size:11.5px}
 
-/* AHT meter — the signature measurement */
-.meter{margin:14px 0 4px; border:1px solid var(--rule-2); background:var(--card-2); padding:15px 17px 17px}
+.meter{margin:14px 0 4px; border:1px solid var(--edge); background:var(--panel-2); padding:15px 17px 17px}
 .meter .mh{font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.12em;
-           text-transform:uppercase; color:var(--ink-3); margin-bottom:13px}
+  text-transform:uppercase; color:var(--text-3); margin-bottom:13px}
 .mrow{display:grid; grid-template-columns:64px 1fr auto; gap:13px; align-items:center; margin-top:8px}
-.mrow .lb{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-3)}
-.bar{height:11px; background:var(--paper); border:1px solid var(--rule-2); position:relative; overflow:hidden}
+.mrow .lb{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--text-3)}
+.bar{height:10px; background:rgba(255,255,255,.05); border:1px solid var(--edge); position:relative; overflow:hidden}
 .bar i{position:absolute; inset:0 auto 0 0; width:var(--w); background:var(--bc); transform:scaleX(0);
-       transform-origin:left; transition:transform .9s cubic-bezier(.16,.8,.3,1)}
+  transform-origin:left; transition:transform .9s cubic-bezier(.16,.8,.3,1)}
+.bar.after i{box-shadow:0 0 12px color-mix(in srgb,var(--bc) 75%,transparent)}
 .meter.live .bar i{transform:scaleX(1)}
 .meter.live .bar.after i{transition-delay:.32s}
 .mrow .vv{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:15px; letter-spacing:-.02em; white-space:nowrap}
 
-/* ═══════ 4.0 progression ═══════ */
-.tl{margin-top:30px; border-left:1.5px solid var(--rule-2)}
+/* ── 4.0 progression ── */
+.tl{margin-top:30px; border-left:1px solid var(--edge-2)}
 .tlrow{position:relative; padding:0 0 32px 26px}
 .tlrow:last-child{padding-bottom:0}
-.tlrow::before{content:""; position:absolute; left:-5px; top:9px; width:8.5px; height:8.5px; border-radius:50%;
-               background:var(--paper); border:2px solid var(--rule-2)}
-.tlrow.now::before{background:var(--signal); border-color:var(--signal)}
-.tldate{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+.tlrow::before{content:""; position:absolute; left:-4.5px; top:9px; width:8px; height:8px; border-radius:50%;
+  background:var(--base); border:1.5px solid var(--edge-2)}
+.tlrow.now::before{background:var(--beam); border-color:var(--beam); box-shadow:0 0 12px rgba(79,168,255,.9)}
+.tldate{font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--text-3)}
 .tlrole{font-family:'Familjen Grotesk',sans-serif; font-weight:600; font-size:19px; margin-top:5px; letter-spacing:-.02em}
 .flag{display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.09em;
-      text-transform:uppercase; color:var(--signal); border:1px solid color-mix(in srgb,var(--signal) 40%,transparent);
-      padding:3px 8px; margin-left:9px; vertical-align:3px; white-space:nowrap}
-.tlbody{color:var(--ink-2); font-size:16.5px; margin-top:8px; max-width:70ch; line-height:1.55}
+  text-transform:uppercase; color:var(--beam); border:1px solid rgba(79,168,255,.4);
+  padding:3px 8px; margin-left:9px; vertical-align:3px; white-space:nowrap}
+.tlbody{color:var(--text-2); font-size:16.5px; margin-top:8px; max-width:70ch; line-height:1.55}
 
-/* ═══════ 5.0 capability index ═══════ */
+/* ── 5.0 index ── */
 .caps{margin-top:26px; display:grid; grid-template-columns:repeat(auto-fill,minmax(238px,1fr)); gap:1px;
-      background:var(--rule); border:1px solid var(--rule-2)}
-.cap{background:var(--card); padding:14px 17px 16px; font-size:16px}
+  background:var(--edge); border:1px solid var(--edge)}
+.cap{background:var(--panel); padding:14px 17px 16px; font-size:16px; color:var(--text-2)}
 .cap span{display:block; font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.12em;
-          text-transform:uppercase; margin-bottom:6px; color:var(--ink-4)}
+  text-transform:uppercase; margin-bottom:6px; color:var(--text-4)}
 .cap.d span{color:var(--research)}
 .cap.m span{color:var(--systems)}
 .cap.t span{color:var(--production)}
-.capnote{margin-top:14px; font-size:14.5px; color:var(--ink-3); max-width:64ch}
+.capnote{margin-top:14px; font-size:14.5px; color:var(--text-3); max-width:64ch}
 
-/* ═══════ 6.0 education ═══════ */
+/* ── 6.0 education ── */
 .edu{margin-top:22px}
-.erow{display:flex; justify-content:space-between; gap:20px; padding:13px 0; border-bottom:1px solid var(--rule); font-size:16.5px}
-.erow .yr{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--ink-3); white-space:nowrap; padding-top:4px}
-.expo{font-size:16px; color:var(--ink-2); margin-top:16px; max-width:64ch}
+.erow{display:flex; justify-content:space-between; gap:20px; padding:13px 0;
+  border-bottom:1px solid var(--edge); font-size:16.5px}
+.erow .yr{font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-3); white-space:nowrap; padding-top:4px}
+.expo{font-size:16px; color:var(--text-2); margin-top:16px; max-width:64ch}
 
-/* ═══════ 7.0 contact ═══════ */
-.contact{margin-top:104px; border-top:1.5px solid var(--ink); padding:52px 0 0}
+/* ── 7.0 contact ── */
+.contact{margin-top:100px; border-top:1px solid var(--edge-2); padding:52px 0 0}
 .contact h2{font-size:31px; max-width:19ch}
 .clinks{margin-top:26px; display:flex; flex-wrap:wrap; gap:9px}
 .clink{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.03em; text-decoration:none;
-       border:1px solid var(--rule-2); padding:11px 18px; transition:.16s; background:transparent}
-.clink:hover{border-color:var(--ink); background:var(--card)}
-.clink.pri{background:var(--ink); color:var(--paper); border-color:var(--ink)}
-.clink.pri:hover{background:var(--signal); border-color:var(--signal)}
+  border:1px solid var(--edge-2); padding:11px 18px; transition:.16s; background:transparent;
+  color:var(--text); cursor:pointer}
+.clink:hover{border-color:var(--beam); background:var(--panel); color:var(--beam-soft)}
+.clink.pri{background:var(--beam); color:var(--void); border-color:var(--beam); font-weight:500;
+  box-shadow:0 0 26px rgba(79,168,255,.32)}
+.clink.pri:hover{background:var(--beam-soft); border-color:var(--beam-soft); color:var(--void)}
 footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10px;
-       color:var(--ink-4); letter-spacing:.1em; text-transform:uppercase}
+  color:var(--text-4); letter-spacing:.1em; text-transform:uppercase}
 
-/* ═══════ motion ═══════ */
+/* ── motion ── */
 .rise{opacity:0; transform:translateY(12px); animation:rise .68s cubic-bezier(.16,.8,.3,1) forwards}
 @keyframes rise{to{opacity:1; transform:none}}
 .d1{animation-delay:.04s}.d2{animation-delay:.13s}.d3{animation-delay:.23s}.d4{animation-delay:.34s}.d5{animation-delay:.45s}
 .rev{opacity:0; transform:translateY(15px); transition:opacity .6s ease, transform .6s cubic-bezier(.16,.8,.3,1)}
 .rev.in{opacity:1; transform:none}
+
+/* ── résumé overlay ── */
+.ov{position:fixed; inset:0; z-index:200; display:none; background:rgba(4,7,14,.86); padding:26px}
+.ov[data-on="true"]{display:block}
+.ovin{max-width:880px; margin:0 auto; height:100%; display:flex; flex-direction:column}
+.ovbar{display:flex; justify-content:space-between; align-items:center; gap:14px; padding:0 2px 14px; flex-wrap:wrap}
+.ovbar .t{font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.14em;
+  text-transform:uppercase; color:var(--text-3)}
+.ovbar .acts{display:flex; gap:9px}
+.ovbar button{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.06em; background:transparent;
+  border:1px solid var(--edge-2); color:var(--text); padding:8px 15px; cursor:pointer; transition:.16s}
+.ovbar button:hover{border-color:var(--beam); color:var(--beam-soft)}
+.ovbar button.pri{background:var(--beam); color:var(--void); border-color:var(--beam); font-weight:500}
+.ovbar button.pri:hover{background:var(--beam-soft); border-color:var(--beam-soft); color:var(--void)}
+.sheet:focus,.sheet:focus-visible{outline:none}
+.sheet{background:var(--panel); border:1px solid var(--edge); overflow-y:auto; flex:1;
+  padding:46px 52px 54px; box-shadow:0 22px 70px rgba(0,0,0,.6)}
+@media(max-width:700px){.ov{padding:12px} .sheet{padding:28px 22px 38px}
+  .ovbar .t{display:none} .ovbar{justify-content:flex-end; padding-bottom:10px}}
+
+.r-nm{font-family:'Familjen Grotesk',sans-serif; font-size:29px; font-weight:600; text-align:center; letter-spacing:-.02em}
+.r-rl{text-align:center; font-size:14.5px; color:var(--text-2); margin-top:7px}
+.r-ct{text-align:center; font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--text-3);
+  margin-top:11px; line-height:1.85; letter-spacing:.02em}
+.r-ct a{color:inherit}
+.r-h{font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:500; letter-spacing:.15em;
+  text-transform:uppercase; color:var(--beam); margin:26px 0 10px; padding-bottom:6px;
+  border-bottom:1px solid var(--edge)}
+.r-p,.r-k{font-size:15.5px; color:var(--text-2); line-height:1.58}
+.r-k{margin-top:8px}
+.r-k b,.r-org b,.r-role b,.r-ed b{color:var(--text); font-weight:600}
+.r-org,.r-role,.r-ed{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; font-size:15.5px;
+  color:var(--text-2)}
+.r-role{margin-top:17px}
+.r-ed{margin-top:7px}
+.r-org i,.r-role i,.r-ed i{font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--text-4);
+  font-style:normal; letter-spacing:.06em; padding-top:4px}
+.r-role b{font-family:'Familjen Grotesk',sans-serif; font-size:16.5px; letter-spacing:-.015em}
+.r-ul{margin:9px 0 0; padding-left:18px}
+.r-ul li{font-size:15.5px; color:var(--text-2); line-height:1.56; margin-bottom:8px}
+.r-ul li::marker{color:var(--beam)}
+.r-sm{font-size:14.5px; color:var(--text-2); margin-top:10px; line-height:1.58}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -293,14 +350,28 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
   .hero h1 .mark::after{transform:scaleX(1) !important}
 }
 
+/* ── print: résumé only, on paper ── */
 @media print{
-  body::before,.rail,.tog,.lenses{display:none}
-  body{background:#fff; font-size:11pt}
-  section{padding-top:26px; break-inside:avoid}
-  .ebody{max-height:none !important}
-  .clause{grid-template-columns:100px 1fr}
-  .entry{break-inside:avoid}
+  body::before{display:none}
+  body>*:not(.ov){display:none !important}
+  .ov{position:static; display:block !important; background:none; padding:0}
+  .ovbar{display:none}
+  .ovin{max-width:none; height:auto; display:block}
+  .sheet{box-shadow:none; border:0; padding:0; overflow:visible; background:#fff}
+  body{background:#fff; color:#111; font-size:9.6pt}
+  .r-nm{font-size:19pt; color:#111}
+  .r-rl{font-size:9.4pt; color:#333}
+  .r-ct{font-size:8.6pt; color:#444; margin-top:6pt}
+  .r-h{font-size:9pt; color:#111; margin:13pt 0 5pt; border-bottom:.6pt solid #999}
+  .r-p,.r-k,.r-org,.r-role,.r-ed,.r-ul li,.r-sm{font-size:9.2pt; line-height:1.4; color:#222}
+  .r-role b{font-size:10pt}
+  .r-org i,.r-role i,.r-ed i{font-size:8.6pt; color:#555}
+  .r-k b,.r-org b,.r-role b,.r-ed b{color:#111}
+  .r-ul li{margin-bottom:3pt}
+  .r-ul li::marker{color:#555}
+  @page{margin:12mm 13mm}
 }
+
 </style>
 </head>
 <body>
@@ -319,18 +390,23 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
   <div class="wrap">
     <div class="mast rise d1">
       <span class="who">Aravapalli Sumadhura</span>
-      <span class="doc">Execution spec &nbsp;·&nbsp; AI data programs &nbsp;·&nbsp; Hyderabad, IN</span>
+      <nav class="mnav">
+        <a href="#programs">Programs</a>
+        <a href="#progression">Progression</a>
+        <button type="button" data-open-cv>Résumé</button>
+        <a href="mailto:sumadhura.aravapally@gmail.com">Email</a>
+      </nav>
     </div>
 
     <div class="hero">
       <h1 class="rise d2">Research knows what good looks like. The contributor <span class="mark">never finds out</span>.</h1>
-      <p class="lede rise d3"><em>I started this career doing the annotation myself.</em> Almost nobody running these programs has sat on the task surface, and it is the reason I can hold both ends of the conversation — what the researcher means, and what the person doing the task actually sees. I write the layer in between: ground truth definitions, evaluation rubrics, staged QC and inter-annotator agreement, contributor training and audit sampling. The systems that turn a research objective into work three hundred people can run consistently.</p>
+      <p class="lede rise d3"><em>I started this career doing the annotation myself.</em> Having sat on the task surface is why I can hold both ends of the conversation — what the researcher means, and what the person doing the task actually sees. I write the layer in between: ground truth definitions, evaluation rubrics, staged QC and inter-annotator agreement, contributor training and audit sampling. The systems that turn a research objective into work three hundred people can run consistently.</p>
 
       <dl class="specbar rise d4">
-        <div><dt>Current</dt><dd>Associate PM · Deccan AI</dd></div>
-        <div><dt>Since</dt><dd>Nov 2024 · 2 promotions in 10 months</dd></div>
+        <div><dt>Current</dt><dd>Project Manager · Deccan AI</dd></div>
+        <div><dt>Since</dt><dd>Nov 2024 · 3 promotions</dd></div>
         <div><dt>Range</dt><dd>15 → 200,000+ items</dd></div>
-        <div><dt>Status</dt><dd>Open to AI data program roles</dd></div>
+        <div><dt>Last client audit</dt><dd class="lit">1.8% defect rate</dd></div>
       </dl>
     </div>
   </div>
@@ -351,10 +427,10 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
         </div>
 
         <div class="evid">
+          <div class="ev key"><b>1.8<i>%</i></b><span>Defect rate, client<br>audit on delivery</span></div>
           <div class="ev"><b>10 min <i>→</i> 1–2</b><span>Handling time per item,<br>video SFT run</span></div>
           <div class="ev"><b>200,000<i>+</i></b><span>Annotations, single<br>production run</span></div>
           <div class="ev"><b>300</b><span>Contributors in the<br>largest pool run</span></div>
-          <div class="ev"><b>2</b><span>Promotions in the<br>first ten months</span></div>
         </div>
       </div>
     </div>
@@ -394,6 +470,7 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
           <div class="ax"><span class="n">2.2</span><p>Past a certain volume, quality stops being an inspection activity and becomes a <em>design property of the workflow</em>. You cannot inspect your way out of 200,000 items.</p></div>
           <div class="ax"><span class="n">2.3</span><p>When throughput falls short, look at handling time before headcount. More people on a slow loop is just a <em>more expensive slow loop</em>.</p></div>
           <div class="ax"><span class="n">2.4</span><p>Some "we need an expert" problems are really "nobody has written the judgment down yet" problems. Not all of them — but it is worth finding out which one you have before you hire.</p></div>
+          <div class="ax"><span class="n">2.5</span><p>If you cannot produce one good sample yourself, you cannot yet write the guideline for it. <em>Do the task before you specify it.</em></p></div>
         </div>
       </div>
     </div>
@@ -407,9 +484,9 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
       <div class="cbody">
         <div class="chead"><h2>Programs</h2><span class="tag">Filter by capability, not chronology</span></div>
         <p class="sintro">Chronology hides the pattern. These are one capability applied to very different problems at very different scales. Pick a lens.</p>
-        <div class="lenses" id="lenses" role="group" aria-label="Filter programs by capability"></div>
+        <div class="lenses" id="lenses"></div>
         <div class="entries" id="entries"></div>
-        <p class="empty" id="empty" hidden>No programs under this lens.</p>
+        <div class="empty" id="empty" hidden>No programs under this lens.</div>
       </div>
     </div>
   </div>
@@ -421,20 +498,26 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
       <div class="cnum">4.0</div>
       <div class="cbody">
         <div class="chead"><h2>Progression</h2><span class="tag">Deccan AI · Nov 2024 – present</span></div>
+
         <div class="tl">
           <div class="tlrow now">
-            <div class="tldate">Sep 2025 — Present</div>
-            <div class="tlrole">Associate Project Manager <span class="flag">Function lead · SWAT / OTS</span></div>
-            <p class="tlbody">Own end-to-end execution across research and production at the same time: a 52,000-sample video SFT run, two VLM research programs, an e-commerce pilot, and the SWAT/OTS function — the team that stands up 0→1 programs and builds off-the-shelf datasets. Shipped OTS datasets live across computer-use agents, GUI screenshot-to-code, and multi-turn instruction following.</p>
+            <div class="tldate">Aug 2026 — Present</div>
+            <div class="tlrole">Project Manager<span class="flag">Function lead · SWAT / OTS</span></div>
+            <p class="tlbody">Own delivery across new and ambiguous programs, and lead SWAT/OTS — the function that stands up 0→1 work and builds off-the-shelf datasets. Converted a prompt-engineering dataset from pilot to production at a 1.8% client-audit defect rate, scaled an adversarial multi-turn evaluation program from a standing start, and set the operating process between Delivery, Product and ML.</p>
+          </div>
+          <div class="tlrow">
+            <div class="tldate">Sep 2025 — Aug 2026</div>
+            <div class="tlrole">Associate Project Manager</div>
+            <p class="tlbody">The production year. A 52,000-sample video SFT run rebuilt for throughput, a stalled vision-language research program taken back to usable signal, a client pilot delivered without the specialists it appeared to need, and two detail-critical pipelines run to research fidelity.</p>
           </div>
           <div class="tlrow">
             <div class="tldate">Apr 2025 — Sep 2025</div>
             <div class="tlrole">Project Associate</div>
-            <p class="tlbody">Moved from doing the work to designing it. Led the training and QC design on a 10,000-point STEM SFT production run across a 300-person freelancer pool, then built a standing internal contributor pool so recurring research work stopped being re-sourced from scratch every time. Ran RAG and instruction-following programs alongside.</p>
+            <p class="tlbody">Moved from doing the work to designing it. Led training and QC design on a 10,000-point STEM SFT production run across a 300-person freelancer pool, then built a standing internal contributor pool so recurring research work stopped being re-sourced from scratch every time.</p>
           </div>
           <div class="tlrow">
             <div class="tldate">Nov 2024 — Apr 2025</div>
-            <div class="tlrole">AI Annotator <span class="flag">Contract</span></div>
+            <div class="tlrole">AI Annotator<span class="flag">Contract</span></div>
             <p class="tlbody">Hands-on across RLHF, SFT, RAG, annotation, auditing and quality evaluation. Every workflow I have designed since is shaped by having sat on the other side of it first.</p>
           </div>
         </div>
@@ -449,42 +532,7 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
       <div class="cnum">5.0</div>
       <div class="cbody">
         <div class="chead"><h2>Capability index</h2><span class="tag">Practice · Method · Domain · Tool</span></div>
-        <div class="caps">
-          <div class="cap"><span>Practice</span>Research operationalization</div>
-          <div class="cap"><span>Practice</span>Evaluation &amp; rubric design</div>
-          <div class="cap"><span>Practice</span>Staged QC &amp; audit sampling</div>
-          <div class="cap"><span>Practice</span>Throughput &amp; handling-time optimization</div>
-          <div class="cap"><span>Practice</span>Contributor hiring, training &amp; pool building</div>
-          <div class="cap"><span>Practice</span>Guideline &amp; documentation architecture</div>
-          <div class="cap"><span>Practice</span>Pilot design &amp; client proposals</div>
-          <div class="cap"><span>Practice</span>0→1 program stand-up</div>
-          <div class="cap"><span>Practice</span>Capacity &amp; cost-per-unit planning</div>
-          <div class="cap"><span>Practice</span>Program instrumentation &amp; dashboards</div>
-
-          <div class="cap m"><span>Method</span>Ground truth definition</div>
-          <div class="cap m"><span>Method</span>Golden-set calibration</div>
-          <div class="cap m"><span>Method</span>Inter-annotator agreement</div>
-          <div class="cap m"><span>Method</span>Disagreement adjudication</div>
-          <div class="cap m"><span>Method</span>Stratified audit sampling</div>
-          <div class="cap m"><span>Method</span>Batching &amp; sampling plans</div>
-          <div class="cap m"><span>Method</span>Quality-drift detection</div>
-          <div class="cap m"><span>Method</span>Acceptance criteria &amp; precision/recall</div>
-
-          <div class="cap d"><span>Domain</span>Vision-language models</div>
-          <div class="cap d"><span>Domain</span>RLHF · SFT · RAG</div>
-          <div class="cap d"><span>Domain</span>Computer-use agents</div>
-          <div class="cap d"><span>Domain</span>Video &amp; multimodal data</div>
-          <div class="cap d"><span>Domain</span>Long-horizon STEM reasoning</div>
-          <div class="cap d"><span>Domain</span>Multi-turn instruction following</div>
-          <div class="cap d"><span>Domain</span>Screenshot-to-code</div>
-          <div class="cap d"><span>Domain</span>Audio transcription</div>
-
-          <div class="cap t"><span>Tool</span>Google Sheets &amp; Apps Script automation</div>
-          <div class="cap t"><span>Tool</span>Python</div>
-          <div class="cap t"><span>Tool</span>Cursor</div>
-          <div class="cap t"><span>Tool</span>Deccan Experts — contributor platform</div>
-          <div class="cap t"><span>Tool</span>HTML reporting &amp; documentation</div>
-        </div>
+        <div class="caps" id="caps"></div>
         <p class="capnote">The Method column is the part that travels. Volumes and domains change every quarter; how you pin down a bar and prove work is hitting it does not.</p>
       </div>
     </div>
@@ -507,26 +555,89 @@ footer{padding:42px 0 54px; font-family:'IBM Plex Mono',monospace; font-size:10p
   </div>
 </section>
 
-<div class="contact" id="contact">
+<section id="contact">
   <div class="wrap rev">
-    <div class="clause">
-      <div class="cnum">7.0</div>
-      <div class="cbody">
-        <h2>Let's talk about the gap between research intent and delivered data.</h2>
-        <p class="sintro">Open to program and project management roles in AI data and evaluation — model developers and research labs, data-operations teams inside product companies and GCCs, and AI data organizations. Hyderabad or Bengaluru, on-site or remote. The parts I like best are the back-and-forth with ML and running the ops.</p>
-        <div class="clinks">
-          <a class="clink pri" href="mailto:sumadhura.aravapally@gmail.com">sumadhura.aravapally@gmail.com</a>
-          <a class="clink" href="https://linkedin.com/in/aravapalli-sumadhura" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <!-- Commit Aravapalli_Sumadhura_Resume.pdf into the SAME folder as index.html
-               (repo root of /portfolio) or this link will 404 on GitHub Pages. -->
-          <a class="clink" href="Aravapalli_Sumadhura_Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
-        </div>
+    <div class="contact">
+      <h2>Let's talk about the gap between research intent and delivered data.</h2>
+      <p class="sintro">Open to program and project management roles in AI data and evaluation — model developers and research labs, data-operations teams inside product companies and GCCs, and AI data organizations. Hyderabad or Bengaluru, on-site or remote. The parts I like best are the back-and-forth with ML and running the ops.</p>
+      <div class="clinks">
+        <a class="clink pri" href="mailto:sumadhura.aravapally@gmail.com">sumadhura.aravapally@gmail.com</a>
+        <a class="clink" href="https://linkedin.com/in/aravapalli-sumadhura" target="_blank" rel="noopener">LinkedIn</a>
+        <button type="button" class="clink" data-open-cv>Read the résumé</button>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<footer><div class="wrap">Aravapalli Sumadhura · Hyderabad, India · <a href="mailto:sumadhura.aravapally@gmail.com">sumadhura.aravapally@gmail.com</a></div></footer>
+<footer>
+  <div class="wrap">Aravapalli Sumadhura · Hyderabad, India · +91 99638 27556 · <a href="mailto:sumadhura.aravapally@gmail.com" style="color:inherit">sumadhura.aravapally@gmail.com</a></div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Résumé" data-on="false">
+  <div class="ovin">
+    <div class="ovbar">
+      <span class="t">Résumé — Aravapalli Sumadhura</span>
+      <span class="acts">
+        <button type="button" class="pri" id="cvprint">Save as PDF</button>
+        <button type="button" id="cvclose">Close</button>
+      </span>
+    </div>
+    <div class="sheet" id="sheet" tabindex="-1">
+
+      <div class="r-nm">Aravapalli Sumadhura</div>
+      <div class="r-rl">AI Data Program Manager — evaluation systems, research operationalization and delivery at scale</div>
+      <div class="r-ct">Hyderabad, India · +91 99638 27556 · <a href="mailto:sumadhura.aravapally@gmail.com">sumadhura.aravapally@gmail.com</a><br>linkedin.com/in/aravapalli-sumadhura</div>
+
+      <div class="r-h">Professional summary</div>
+      <p class="r-p">AI data program manager with close to two years at Deccan AI, promoted three times in under two years from contract annotator to Project Manager. I build the execution layer between ML research and contributor delivery: ground truth definitions, evaluation rubrics, staged QC, contributor training and audit systems. Programs span VLM, RLHF, SFT, RAG, adversarial multi-turn model evaluation, computer-use agents and long-horizon STEM reasoning, from 15-sample research pilots to 200,000+ annotation production runs with contributor pools of up to 300. Most recent production program cleared client audit at a 1.8% defect rate.</p>
+
+      <div class="r-h">Core competencies</div>
+      <p class="r-k"><b>Program and delivery management:</b> Research operationalization, end-to-end delivery ownership, pilot-to-production conversion, production scaling, throughput and handling-time optimization, capacity planning, zero-to-one program stand-up, client scoping, cross-functional process design</p>
+      <p class="r-k"><b>Quality and evaluation:</b> Evaluation rubric design, ground truth definition, golden-set calibration, inter-annotator agreement, staged and multi-stage QC, stratified audit sampling, defect-rate tracking, disagreement adjudication, quality-drift detection</p>
+      <p class="r-k"><b>People and enablement:</b> Contributor hiring and interviewing, onboarding design, training curriculum and delivery, freelancer pool management, documentation architecture</p>
+      <p class="r-k"><b>Technical domains:</b> Vision-language models (VLM), RLHF, SFT, RAG, computer-use agents (CUA), adversarial and multi-turn model evaluation, long-context conversation data, prompt-engineering datasets, video and multimodal data, long-horizon STEM reasoning, audio transcription and acoustic tagging, screenshot-to-code</p>
+      <p class="r-k"><b>Tools:</b> Python, Google Sheets and Apps Script automation, Cursor, contributor management platform, program instrumentation and dashboards</p>
+
+      <div class="r-h">Professional experience</div>
+      <div class="r-org"><span><b>Deccan AI</b> — AI data company delivering research and production datasets to ML research teams and enterprise clients</span><i>Hyderabad, India · Nov 2024 – Present</i></div>
+
+      <div class="r-role"><b>Project Manager</b><i>Aug 2026 – Present</i></div>
+      <ul class="r-ul">
+        <li>Delivered a prompt-engineering dataset program at a 1.8% defect rate in client audit and under 4% internally, converting it from pilot to production. The client was firm on delivery format but unclear on content, so I ran the scoping and domain research, then authored guidelines teaching experienced annotators to identify automatable manual tasks and write the prompts for them.</li>
+        <li>Scaled an adversarial multi-turn evaluation program producing long-context conversations that surface model failure modes. The objective was defined but the method was not, so I ran the experimentation myself, built a pattern taxonomy and contributor checklist from what worked, trained the pool against it, and iterated with the ML team on sample quality.</li>
+        <li>Head of SWAT / OTS, a function created for rapid-response zero-to-one program stand-up and off-the-shelf dataset development; took three dataset lines from concept to live (computer-use agent SFT, GUI screenshot-to-code, multi-turn instruction following) and stood up first-pass workflows, evaluation and training for most new pilot categories the team took on.</li>
+        <li>Established cross-functional operating process across Delivery, Product and ML: led working sessions that set explicit ownership and timeline conventions at handoff points, and translated delivery constraints, data flows and system dependencies into product requirements, challenging approaches where operational feasibility did not hold.</li>
+      </ul>
+
+      <div class="r-role"><b>Associate Project Manager</b><i>Sep 2025 – Aug 2026</i></div>
+      <ul class="r-ul">
+        <li>Cut average handling time from ~10 minutes to 1–2 minutes per item, a 5–10x throughput gain, on a 52,000-sample video SFT program (200,000+ annotations, 50+ annotators, fixed client deadline) by rebuilding the workflow steps consuming the time rather than expanding the pool; delivered 200,000+ annotations in roughly three weeks with no headcount increase and the quality bar held.</li>
+        <li>Restored usable research signal on a stalled Spatial Reasoning VLM program by diagnosing ambiguous ground truth as the root cause of both the throughput and quality shortfall, then redefining it with the ML research team, recalibrating pipeline steps, rewriting guidelines and retraining the full contributor pool.</li>
+        <li>Converted an expert-gated marketplace client pilot into generalist-executable work when the timeline did not permit sourcing specialists: researched the niche collectibles category independently, authored structured guidelines and reference documentation, and ran hands-on training until contributors met spec. Delivered on schedule with strong client feedback.</li>
+        <li>Owned quality, training and operations for two detail-critical pipelines: a researcher-designed multi-image-reference-to-video VLM program (~1,300 research samples) and a fine-grained audio transcription program tagging speaker-level speech attribution, background noise and other acoustic events. Built pipeline-specific quality checkpoints for each rather than reusing a generic annotation template.</li>
+      </ul>
+
+      <div class="r-role"><b>Project Associate</b><i>Apr 2025 – Sep 2025</i></div>
+      <ul class="r-ul">
+        <li>Led the training function and co-designed the evaluation and multi-stage QC architecture for a 10,000+ data point STEM SFT production program delivered by ~300 freelancers in three to four weeks, the largest contributor pool the team had run.</li>
+        <li>Held quality consistent across 300 mostly-new contributors by running continuous training cycles as issues surfaced rather than a single onboarding event, staging checks across the pipeline rather than at the end, and personally auditing output to detect drift early.</li>
+        <li>Built and ran a standing internal contributor pool covering interviewing, hiring, onboarding, documentation and training, so recurring STEM research and SFT programs started from a trained baseline instead of a cold search each time; ran RAG and constraint-heavy instruction-following programs in parallel, converting dense requirements into verifiable workflow steps with explicit checkpoints.</li>
+      </ul>
+
+      <div class="r-role"><b>AI Annotator (Contract)</b><i>Nov 2024 – Apr 2025</i></div>
+      <ul class="r-ul">
+        <li>Executed annotation, auditing and quality evaluation across RLHF, SFT and RAG programs and served as quality reviewer on peer output, working on the task surface for which I later designed workflows and QC architectures.</li>
+      </ul>
+
+      <div class="r-h">Education and research</div>
+      <div class="r-ed"><span><b>M.Sc. Mathematics</b>, Amrita Vishwa Vidyapeetham, Coimbatore</span><i>Aug 2022 – May 2024</i></div>
+      <div class="r-ed"><span><b>B.Sc. Mathematics</b>, Amrita Vishwa Vidyapeetham, Coimbatore</span><i>Jul 2019 – May 2022</i></div>
+      <p class="r-sm">Project Student, IISER Thiruvananthapuram (Jan – May 2024) · Research Intern, Algebraic Topology, Purdue University, USA (Jan – Nov 2023) · Research Intern, IIT Hyderabad (Aug – Dec 2022) · Research Intern, IIT Guwahati (Jun – Jul 2021)</p>
+      <p class="r-sm"><b>Languages:</b> English (full professional) · Telugu (native or bilingual) · Hindi (limited working)</p>
+
+    </div>
+  </div>
+</div>
 
 <script>
 const C = { research:'var(--research)', production:'var(--production)', systems:'var(--systems)', pilot:'var(--pilot)' };
@@ -539,14 +650,96 @@ const LENSES = [
   { id:'pilot',      label:'Pilots & 0→1',                 c:C.pilot }
 ];
 
+const CAPS = [
+  ['Practice','Research operationalization'],['Practice','Evaluation & rubric design'],
+  ['Practice','Staged QC & audit sampling'],['Practice','Throughput & handling-time optimization'],
+  ['Practice','Pilot-to-production conversion'],['Practice','Contributor hiring, training & pool building'],
+  ['Practice','Guideline & documentation architecture'],['Practice','Client scoping & proposals'],
+  ['Practice','0→1 program stand-up'],['Practice','Cross-functional process design'],
+  ['Practice','Capacity & cost-per-unit planning'],['Practice','Program instrumentation & dashboards'],
+  ['Method','Ground truth definition'],['Method','Golden-set calibration'],
+  ['Method','Inter-annotator agreement'],['Method','Disagreement adjudication'],
+  ['Method','Stratified audit sampling'],['Method','Defect-rate tracking'],
+  ['Method','Quality-drift detection'],['Method','Acceptance criteria & precision/recall'],
+  ['Domain','Vision-language models'],['Domain','RLHF · SFT · RAG'],
+  ['Domain','Adversarial & multi-turn evaluation'],['Domain','Long-context conversation data'],
+  ['Domain','Prompt-engineering datasets'],['Domain','Computer-use agents'],
+  ['Domain','Video & multimodal data'],['Domain','Long-horizon STEM reasoning'],
+  ['Domain','Audio transcription & acoustic tagging'],['Domain','Screenshot-to-code'],
+  ['Tool','Python'],['Tool','Google Sheets & Apps Script automation'],
+  ['Tool','Cursor'],['Tool','Internal contributor platform'],
+  ['Tool','HTML reporting & documentation']
+];
+
 const PROGRAMS = [
+  {
+    title:'Prompt-Engineering Dataset — pilot to production',
+    era:'Project Manager', kind:'Production', lens:['production','pilot','systems'], colour:C.production,
+    volLabel:'1.8% defect rate · client audit',
+    summary:'The client was certain about the delivery format and unsure about the content. We did the scoping for them, and the audit came back at 1.8%.',
+    meter:{ head:'Defect rate at audit', rows:[['Internal','under 4%',100,'var(--rule-2)'],['Client','1.8%',45,'var(--production)']] },
+    fields:{
+      'Context':'A client needed a dataset of prompts that automate routine manual work. They were precise about the format they wanted it delivered in, and genuinely unsure about what the content should be.',
+      'Challenge':'Two problems stacked. The brief was ambiguous at the source, so there was nothing to hand contributors yet. And the task itself is creative as well as logical — spotting which manual tasks are worth automating is judgment, not a lookup.',
+      'My role':'Program owner, from scoping through production delivery.',
+      'Decisions':'Do the scoping ourselves and come back with a proposal rather than waiting for the client to specify. Staff it with experienced annotators, since the judgment component does not survive a cold pool.',
+      'Execution':'Researched and scoped the problem space, then wrote guidelines covering both halves of the judgment — how to identify a task worth automating, and how to write the prompt that automates it. Trained an experienced annotator pool against those guidelines and ran staged QC through the ramp.',
+      'Outcome':'Under 4% defect rate in internal audit and 1.8% in the client\u2019s own audit. The pilot converted to production.',
+      'Reusable principle':'An ambiguous brief is not a blocker, it is the scope of work. Bring back a proposal, not a list of questions.'
+    }
+  },
+  {
+    title:'Adversarial Multi-Turn Evaluation',
+    era:'Project Manager', kind:'Evaluation program', lens:['research','systems'], colour:C.research,
+    volLabel:'Long-context · method built from zero',
+    summary:'A clear objective with no established method behind it. I built the first samples myself, because you cannot specify a task you have never done.',
+    fields:{
+      'Context':'An evaluation program producing long-context, multi-turn conversations used to probe where model behaviour holds and where it does not, run for an ML team.',
+      'Challenge':'The requirement was unusually well defined; the method was not. There was no existing playbook for producing these consistently, and no shared basis for telling a strong sample from a weak one at review time.',
+      'My role':'Program owner, working directly with the ML team on the quality bar.',
+      'Decisions':'Do the work myself before writing anything down. Until I could reliably produce a sample the ML team accepted, I had no business specifying the task for anyone else.',
+      'Execution':'Produced the first samples personally, turned what held up into a review checklist and a training curriculum, trained the contributor pool against it, and ran calibration cycles with the ML team as the bar sharpened.',
+      'Outcome':'Repeatable production against a research-set quality bar, from a standing start.',
+      'Reusable principle':'If you cannot produce one good sample yourself, you cannot yet write the guideline for it.'
+    }
+  },
+  {
+    title:'SWAT / OTS — function lead',
+    era:'Project Manager · current', kind:'Operating model', lens:['systems','pilot'], colour:C.systems,
+    volLabel:'3 OTS datasets live',
+    summary:'A new team with two jobs: stand up 0→1 programs on demand, and build off-the-shelf datasets in the background.',
+    fields:{
+      'Context':'The org\u2019s most urgent and least-defined work kept needing rapid response, and there was no named function for it. When SWAT/OTS was created I was appointed to head it.',
+      'Challenge':'Two different clocks in one team. The 0→1 side is reactive and deadline-driven; the OTS side is slow-burn asset building that only pays off if it does not get eaten by whatever is urgent this week.',
+      'My role':'Function lead — planning and running both halves.',
+      'Decisions':'Carry over the practices that had already proven out inside individual programs rather than inventing a new operating model. Clear ownership and escalation first, speed second.',
+      'Execution':'Took datasets from zero to live across computer-use agent SFT data, GUI screenshot-to-code, and multi-turn instruction-following conversation, and stood up first-pass workflows, evaluation and training for most new pilot categories the team took on.',
+      'Outcome':'Three off-the-shelf dataset lines shipped, plus a repeatable pattern for absorbing undefined work.',
+      'Reusable principle':'Formalizing a practice matters less than proving it works informally first. The naming should follow the evidence.'
+    }
+  },
+  {
+    title:'Delivery ↔ Product ↔ ML — operating process',
+    era:'Project Manager', kind:'Operating model', lens:['systems'], colour:C.systems,
+    volLabel:'Handoffs, ownership, timelines',
+    summary:'Most of what looked like a delivery problem was an unowned handoff. So we named the owners.',
+    fields:{
+      'Context':'Delivery, Product, Engineering and ML were all moving quickly on the same programs, with the seams between them defined mostly by habit.',
+      'Challenge':'Ambiguity at the handoffs — who owns a decision, when a dependency is actually due, what counts as done — surfaces late and costs the delivery date, not the conversation.',
+      'My role':'Convened and led the working sessions, and brought the delivery view into product discussions.',
+      'Decisions':'Fix the seams rather than the individual escalations. Make ownership and timing explicit even where that means writing down something everyone assumed they already agreed on.',
+      'Execution':'Ran recurring sessions across Delivery, Product and ML that set ownership and timeline conventions at each handoff, and translated delivery constraints, data flows and system dependencies into product requirements — including pushing back where a proposed approach was not operationally feasible.',
+      'Outcome':'Less ambiguity around who owns what and by when, and product conversations that account for execution cost before the decision rather than after it.',
+      'Reusable principle':'Recurring escalations are a process defect, not a people defect. Fix the seam, not the instance.'
+    }
+  },
   {
     title:'Video SFT — 52,000 samples',
     era:'Associate PM', kind:'Production', lens:['production','systems'], colour:C.production,
     volume:200000, unit:'annotations', volLabel:'200,000+ annotations · 50+ annotators',
     note:'Top of my range. At this volume nothing is inspectable by hand — quality is either built into the loop or it is not there at all.',
     summary:'Throughput was tracking to miss the client date. I rebuilt the annotation loop instead of hiring, and handling time fell from ten minutes an item to one or two.',
-    meter:true,
+    meter:{ head:'Average handling time per item', rows:[['Before','~10 min',100,'var(--rule-2)'],['After','1–2 min',15,'var(--production)']] },
     fields:{
       'Context':'A video SFT dataset — source video, prompt, target video — at 52,000 samples and more than 200,000 individual annotations, running with a pool of 50+ annotators against a fixed client deadline.',
       'Challenge':'At the pace the workflow was running, the delivery date was not reachable. The obvious move was to add annotators, but a bigger pool on a slow loop just buys a more expensive slow loop, and it imports ramp-up cost and quality variance on top.',
@@ -589,33 +782,33 @@ const PROGRAMS = [
     }
   },
   {
-    title:'Trading Card Catalog Validation',
+    title:'Audio Transcription & Acoustic Tagging',
+    era:'Associate PM', kind:'Production', lens:['production','systems'], colour:C.production,
+    volLabel:'Fine-grained label set',
+    summary:'Transcription is the easy half. The label set underneath it is where consistency goes to die.',
+    fields:{
+      'Context':'An audio program combining transcription with detailed tagging — speaker-level speech attribution, background noise and other acoustic events.',
+      'Challenge':'The label set was granular enough that two reasonable people could tag the same clip differently and both believe they were right. At that resolution, ambiguity in the definition shows up as drift within days.',
+      'My role':'Operational owner for quality and contributor training.',
+      'Decisions':'Spend the time on definitional edge cases up front. Every label that could plausibly be applied two ways needed a written tie-breaker before the pool touched it.',
+      'Execution':'Built the guideline layer around the ambiguous cases rather than the obvious ones, set checkpoints on the tags most prone to disagreement, and audited against those specifically.',
+      'Outcome':'A consistent, fine-grained annotated set across a label taxonomy detailed enough to be genuinely hard to hold consistent.',
+      'Reusable principle':'Write the guideline for the edge cases. The obvious ones were never going to be the problem.'
+    }
+  },
+  {
+    title:'Catalog Validation — specialist collectibles',
     era:'Associate PM', kind:'Client pilot', lens:['pilot','systems'], colour:C.pilot,
     volLabel:'Expert task → generalist workflow',
-    summary:'An e-commerce client needed their cataloging algorithm validated on niche trading cards, fast. The task looked like it needed collectors. It did not.',
+    summary:'A marketplace client needed their cataloging algorithm validated against a highly specialist category, fast. The task looked like it needed collectors. It did not.',
     fields:{
-      'Context':'A pilot for an e-commerce client who needed their catalog-mapping algorithm validated against a highly niche trading card domain, on a very short clock.',
-      'Challenge':'On the face of it this was expert collector work, and there was no time to source, vet and onboard specialists inside the pilot window.',
+      'Context':'A pilot for a marketplace client who needed their catalog-mapping algorithm validated against a niche collectibles category, on a very short clock.',
+      'Challenge':'On the face of it this was specialist collector work, and there was no time to source, vet and onboard experts inside the pilot window.',
       'My role':'Owned the pilot end to end, as part of a pilots-and-proposals push.',
       'Decisions':'Before conceding that we needed experts, test the cheaper hypothesis — that the relevant judgment could be researched, written down and taught.',
       'Execution':'Learned the domain myself, wrote highly structured guidelines and reference documentation for the parts that transferred, and ran hands-on, high-touch training with generalist contributors until output held to spec.',
       'Outcome':'Delivered inside the window with strong client feedback, and the task stopped being gated on specialist hiring.',
       'Reusable principle':'Some "we need an expert" problems are really "nobody has written the judgment down yet" problems. Worth finding out which one you have before you hire.'
-    }
-  },
-  {
-    title:'SWAT / OTS — function lead',
-    era:'Associate PM · current', kind:'Operating model', lens:['systems','pilot'], colour:C.systems,
-    volLabel:'3 OTS datasets live',
-    summary:'Appointed to head a new team with two jobs: stand up 0→1 programs, and build off-the-shelf datasets in the background.',
-    fields:{
-      'Context':'The org\u2019s most urgent and least-defined work kept needing rapid response, and there was no named function for it. When SWAT/OTS was created I was appointed to head it.',
-      'Challenge':'Two different clocks in one team. The 0→1 side is reactive and deadline-driven; the OTS side is slow-burn asset building that only pays off if it does not get eaten by whatever is urgent this week.',
-      'My role':'Function lead — planning and running both halves.',
-      'Decisions':'Carry over the practices that had already proven out inside individual programs rather than inventing a new operating model. Clear ownership and escalation first, speed second.',
-      'Execution':'Took datasets from zero to live across computer-use agent SFT data, GUI screenshot-to-code, and multi-turn instruction-following conversation.',
-      'Outcome':'Three off-the-shelf dataset lines shipped, plus a repeatable pattern for absorbing undefined work.',
-      'Reusable principle':'Formalizing a practice matters less than proving it works informally first. The naming should follow the evidence.'
     }
   },
   {
@@ -651,7 +844,7 @@ const PROGRAMS = [
   },
   {
     title:'RAG & Constraint-Heavy Instruction Following',
-    era:'Project Associate → Associate PM', kind:'Research programs', lens:['research','systems'], colour:C.research,
+    era:'Project Associate → PM', kind:'Research programs', lens:['research','systems'], colour:C.research,
     volume:15, unit:'samples (smallest pilot)', volLabel:'From ~15 samples up',
     note:'Bottom of the range. A pilot this small is not about volume at all — it exists to answer one question: is this work teachable?',
     summary:'RAG pipelines and long-form instruction following where the customer requirements arrived as a dense stack of constraints that all had to hold at once.',
@@ -676,15 +869,15 @@ const track = document.getElementById('track');
 const readout = document.getElementById('readout');
 const plotted = PROGRAMS.map((p,i) => ({...p, idx:i})).filter(p => p.volume);
 
-const line = document.createElement('div');
-line.className = 'rail-line draw';
-track.appendChild(line);
+const rline = document.createElement('div');
+rline.className = 'rail-line draw';
+track.appendChild(rline);
 
-[10,100,1000,10000,100000].forEach((t,i) => {
+[10,100,1000,10000,100000].forEach((tk,i) => {
   const el = document.createElement('div');
   el.className = 'tick' + (i===1 || i===3 ? ' sm' : '');
-  el.style.left = pos(t) + '%';
-  el.innerHTML = '<i></i><span>' + fmt(t) + '</span>';
+  el.style.left = pos(tk) + '%';
+  el.innerHTML = '<i></i><span>' + fmt(tk) + '</span>';
   track.appendChild(el);
 });
 
@@ -725,16 +918,13 @@ track.querySelector('.node:last-of-type')?.classList.add('on');
 const entriesEl = document.getElementById('entries');
 const emptyEl = document.getElementById('empty');
 
-const METER =
-  '<div class="meter">' +
-    '<div class="mh">Average handling time per item</div>' +
-    '<div class="mrow"><span class="lb">Before</span>' +
-      '<span class="bar" style="--w:100%;--bc:var(--rule-2)"><i></i></span>' +
-      '<span class="vv">~10 min</span></div>' +
-    '<div class="mrow"><span class="lb">After</span>' +
-      '<span class="bar after" style="--w:15%;--bc:var(--production)"><i></i></span>' +
-      '<span class="vv">1–2 min</span></div>' +
-  '</div>';
+const meterHTML = m =>
+  '<div class="meter"><div class="mh">' + m.head + '</div>' +
+  m.rows.map((r,i) =>
+    '<div class="mrow"><span class="lb">' + r[0] + '</span>' +
+    '<span class="bar' + (i ? ' after' : '') + '" style="--w:' + r[2] + '%;--bc:' + r[3] + '"><i></i></span>' +
+    '<span class="vv">' + r[1] + '</span></div>'
+  ).join('') + '</div>';
 
 PROGRAMS.forEach((p,i) => {
   const el = document.createElement('article');
@@ -760,7 +950,7 @@ PROGRAMS.forEach((p,i) => {
       '</span>' +
       '<span class="tog" aria-hidden="true">+</span>' +
     '</button>' +
-    '<div class="ebody" id="b-' + i + '"><dl class="einner">' + (p.meter ? METER : '') + fields + '</dl></div>';
+    '<div class="ebody" id="b-' + i + '"><dl class="einner">' + (p.meter ? meterHTML(p.meter) : '') + fields + '</dl></div>';
 
   const head = el.querySelector('.ehead');
   const body = el.querySelector('.ebody');
@@ -773,6 +963,16 @@ PROGRAMS.forEach((p,i) => {
     if (m && !open) requestAnimationFrame(() => m.classList.add('live'));
   });
   entriesEl.appendChild(el);
+});
+
+/* ═══════ 5.0 capability index ═══════ */
+const capsEl = document.getElementById('caps');
+const capClass = { Practice:'', Method:'m', Domain:'d', Tool:'t' };
+CAPS.forEach(([k,v]) => {
+  const d = document.createElement('div');
+  d.className = 'cap ' + capClass[k];
+  d.innerHTML = '<span>' + k + '</span>' + v;
+  capsEl.appendChild(d);
 });
 
 /* ═══════ lens filter ═══════ */
@@ -828,7 +1028,6 @@ const spy = new IntersectionObserver(es => {
 }, {rootMargin:'-45% 0px -50% 0px'});
 targets.forEach(t => t && spy.observe(t));
 
-/* keep open entries correctly sized on resize */
 let rt;
 window.addEventListener('resize', () => {
   clearTimeout(rt);
@@ -842,6 +1041,37 @@ window.addEventListener('resize', () => {
     });
   }, 150);
 });
+
+/* ── résumé overlay ───────────────────────────────────── */
+(function(){
+  const ov = document.getElementById('ov');
+  const sheet = document.getElementById('sheet');
+  let last = null;
+
+  function open(e){
+    last = e && e.currentTarget ? e.currentTarget : null;
+    ov.dataset.on = 'true';
+    document.body.style.overflow = 'hidden';
+    sheet.scrollTop = 0;
+    sheet.focus();
+  }
+  function close(){
+    ov.dataset.on = 'false';
+    document.body.style.overflow = '';
+    if (last) last.focus();
+  }
+
+  document.querySelectorAll('[data-open-cv]').forEach(b => b.addEventListener('click', open));
+  document.getElementById('cvclose').addEventListener('click', close);
+  document.getElementById('cvprint').addEventListener('click', () => window.print());
+  ov.addEventListener('click', e => { if (e.target === ov) close(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && ov.dataset.on === 'true') close();
+  });
+
+  if (location.hash === '#resume') open();
+})();
+
 </script>
 </body>
 </html>
