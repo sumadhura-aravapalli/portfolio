@@ -3,143 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aravapalli Sumadhura — Product Operations & Program Management</title>
-<meta name="description" content="Product operations and program management. I turn messy workflows and user feedback into simple, scalable product experiences. Hyderabad, India.">
+<title>Aravapalli Sumadhura — Product and Program Operations</title>
+<meta name="description" content="A career built on the seam between intent and execution: program management for AI data delivery, and product enablement for the teams who use the tools. Hyderabad, India.">
 <meta name="theme-color" content="#0B1020">
-<meta property="og:title" content="Aravapalli Sumadhura — Product Operations & Program Management">
-<meta property="og:description" content="Workflow design, user feedback loops and cross-functional delivery on AI platforms.">
+<meta property="og:title" content="Aravapalli Sumadhura — Product and Program Operations">
+<meta property="og:description" content="From doing the annotation myself to designing the workflows and the product around it.">
 <style>
-:root{--bg:#0B1020;--card:#131a30;--line:#25304d;--text:#e8ecf6;--mute:#9aa6c4;--acc:#7cc4ff}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+:root{--bg:#0B1020;--panel:#111833;--line:#222c4d;--text:#e6eaf5;--mute:#98a3c2;--acc:#7cc4ff;--acc2:#b79cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.7 Georgia,"Times New Roman",serif}
+.mono,nav,.lbl,.stat span,.when,.chip,.tab,.btn,footer{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
-nav .wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:12px 20px}
-nav b{margin-right:auto}
-nav a{color:var(--mute);font-size:14px}
-header{padding:64px 0 28px}
-h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:0 0 16px;max-width:780px}
-.lead{color:var(--mute);max-width:720px;font-size:18px}
-.tag{display:inline-block;color:var(--acc);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:30px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
-.stat b{display:block;font-size:26px;color:var(--acc)}
-.stat span{color:var(--mute);font-size:14px}
-section{padding:34px 0;border-top:1px solid var(--line)}
-h2{font-size:24px;margin:0 0 6px}
-.sub{color:var(--mute);margin:0 0 20px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 10px;font-size:18px}
-.card p{margin:6px 0;font-size:15px}
-.card p b{color:var(--acc);font-weight:600}
-.job{padding:16px 0;border-bottom:1px solid var(--line)}
-.job:last-child{border:0}
-.job .when{color:var(--mute);font-size:14px}
-.job h3{margin:2px 0 6px;font-size:18px}
-.job ul{margin:6px 0 0;padding-left:20px;color:#cfd7ea}
-.job li{margin:4px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
-.skillrow{margin:10px 0}
-.skillrow b{display:block;margin-bottom:6px}
-.cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-.cta h2{font-size:26px}
-.btn{display:inline-block;margin:6px 10px 0 0;padding:10px 16px;border-radius:8px;border:1px solid var(--acc);color:var(--acc)}
-.btn.main{background:var(--acc);color:#06101f;font-weight:600}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.note{color:var(--mute);font-size:14px;margin-top:14px}
-footer{padding:26px 0 50px;color:var(--mute);font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);font-size:12px}
+nav .wrap{display:flex;gap:16px;flex-wrap:wrap;padding:12px 22px}
+nav b{margin-right:auto;color:var(--text)}nav a{color:var(--mute)}
+header{padding:74px 0 30px}
+.lbl{color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(30px,5.5vw,50px);line-height:1.12;margin:14px 0 22px;font-weight:600}
+h1 em{color:var(--acc2);font-style:italic}
+.lead{color:#c5cde3;font-size:19px;max-width:720px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:34px 0 8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.stat b{display:block;font-size:26px;color:var(--acc);font-family:Georgia,serif}
+.stat span{font-size:11.5px;color:var(--mute);line-height:1.5;display:block;margin-top:4px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.num{font-family:ui-monospace,Menlo,monospace;color:var(--acc2);font-size:13px}
+h2{font-size:30px;margin:4px 0 8px;font-weight:600}
+h3{font-size:19px;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px;font-style:italic}
+p{margin:0 0 16px}
+.story p{max-width:720px}
+.pull{border-left:3px solid var(--acc2);padding:4px 0 4px 18px;margin:24px 0;font-size:21px;color:#fff;font-style:italic;max-width:700px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:26px 0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.box.mid{border-color:var(--acc);box-shadow:0 0 0 1px rgba(124,196,255,.25)}
+.box .lbl{display:block;margin-bottom:6px}.box p{font-size:15px;margin:0}
+.arrow{align-self:center;color:var(--mute);font-family:monospace;font-size:20px}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}}
+.rules{list-style:none;padding:0;margin:20px 0}
+.rules li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:#cdd5ea;font-size:16.5px}
+.rules li:last-child{border-bottom:1px solid var(--line)}.rules .n{font-family:ui-monospace,monospace;color:var(--acc2);font-size:13px;padding-top:4px}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:20px 0}
+.chart svg{width:100%;height:auto;display:block}
+#pt{min-height:86px;margin-top:10px;font-size:15.5px;color:#cdd5ea}
+.dot{cursor:pointer}.dot circle{transition:r .15s}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:999px;padding:6px 14px;font-size:12.5px;cursor:pointer}
+.tab.on{border-color:var(--acc);color:var(--acc);background:rgba(124,196,255,.08)}
+.progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.prog{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.prog p{font-size:15px;margin:6px 0}.prog b{color:var(--acc);font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--mute)}
+.job{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.when{font-size:12.5px;color:var(--mute);padding-top:5px}
+.job ul{margin:8px 0 0;padding-left:20px;color:#cdd5ea;font-size:16px}.job li{margin:5px 0}
+@media(max-width:640px){.job{grid-template-columns:1fr;gap:4px}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--acc);text-transform:uppercase;letter-spacing:.08em}
+.tw{overflow-x:auto}
+.cta{background:linear-gradient(135deg,#131c3d,#0f1530);border:1px solid var(--line);border-radius:14px;padding:30px}
+.cta h2{font-size:28px}
+.btn{display:inline-block;margin:8px 10px 0 0;padding:10px 16px;border-radius:8px;border:1px solid var(--acc);font-size:13px}
+.btn.main{background:var(--acc);color:#06101f;font-weight:700}
+footer{padding:26px 0 56px;color:var(--mute);font-size:12px}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Aravapalli Sumadhura</b><a href="#product">Product</a><a href="#delivery">Program delivery</a><a href="#progression">Progression</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Aravapalli Sumadhura</b><a href="#start">1.0 Start</a><a href="#range">2.0 Range</a><a href="#seam">3.0 Seam</a><a href="#tool">4.0 Tool</a><a href="#both">5.0 Both</a><a href="#programs">6.0 Programs</a><a href="#progression">7.0 Progression</a><a href="#index">8.0 Index</a><a href="#contact">9.0 Contact</a></div></nav>
 
 <header class="wrap">
-<div class="tag">Product Operations · Program Management</div>
-<h1>I make complex workflows usable, for the people who run them and the teams who build for them.</h1>
-<p class="lead">I started this career doing the annotation myself, so I know what the person on the task sees. As Project Manager at Deccan AI I work with Product and Engineering on what is feasible, help internal teams adopt the product, and run delivery programs from pilot to production. Promoted three times since Nov 2024.</p>
+<div class="lbl">Product operations · Program management · Hyderabad</div>
+<h1>I started as the person doing the task. <em>Now I design the work, and the tool it runs on.</em></h1>
+<p class="lead">This is the story of how I ended up doing two jobs that look different on paper and are really one. I run programs that turn a research objective into delivered data. I also sit with Product and Engineering so the tools those programs run on are ones people can actually use well. Both start in the same place: the gap between what someone intends and what the person doing the work sees.</p>
 <div class="stats">
-<div class="stat"><b>~50–60%</b><span>Estimated rise in internal product adoption after I took on product enablement</span></div>
-<div class="stat"><b>1.8%</b><span>Defect rate in client audit on a pilot-to-production dataset</span></div>
-<div class="stat"><b>10 min → 1–2</b><span>Handling time per item on a video SFT run (5–10x throughput)</span></div>
-<div class="stat"><b>200,000+</b><span>Annotations delivered in about three weeks, no added headcount</span></div>
+<div class="stat"><b>3</b><span>Promotions since Nov 2024<br>Annotator → Project Manager</span></div>
+<div class="stat"><b>1.8%</b><span>Defect rate in client audit<br>on a pilot-to-production dataset</span></div>
+<div class="stat"><b>10 → 1–2 min</b><span>Handling time per item<br>on a 52,000-sample video SFT run</span></div>
+<div class="stat"><b>~50–60%</b><span>Estimated rise in internal product<br>adoption after enablement work</span></div>
 </div>
 </header>
 
-<section id="product"><div class="wrap">
-<h2>Product</h2>
-<p class="sub">Where Product, Engineering and internal delivery teams meet.</p>
-<div class="cards">
-<div class="card"><h3>Technical partnership</h3>
-<p><b>What I do:</b> Work with engineers to understand the system architecture, and advise on what is feasible and what is not.</p>
-<p><b>Why it matters:</b> Delivery constraints, data flows and dependencies reach Product as clear requirements, not guesses.</p></div>
-<div class="card"><h3>Product enablement</h3>
-<p><b>Problem:</b> The delivery team was meant to use the product but did not know how to use it most effectively.</p>
-<p><b>What I did:</b> Defined workflows, structured them into layers and guided teams through them.</p>
-<p><b>Result:</b> Internal adoption up an estimated 50–60%.</p></div>
-<div class="card"><h3>Feedback and prioritization</h3>
-<p><b>What I do:</b> Key stakeholder, with my delivery lead, in sprint prioritization every 2–3 weeks. I bring use cases, edge cases and user-centered feature requests.</p>
-<p><b>Result:</b> Product shipped features from my recommendations, and I was invited into product squads.</p></div>
-</div></div></section>
-
-<section id="delivery"><div class="wrap">
-<h2>Program delivery</h2>
-<p class="sub">From 15-sample pilots to 200,000+ annotation production runs.</p>
-<div class="cards">
-<div class="card"><h3>Cutting handling time 5–10x</h3>
-<p><b>Problem:</b> A 52,000-sample video SFT run could not meet a fixed client deadline.</p>
-<p><b>What I did:</b> Looked at handling time before headcount and rebuilt the slow steps.</p>
-<p><b>Result:</b> About 10 minutes down to 1–2 per item. 200,000+ annotations in roughly three weeks.</p></div>
-<div class="card"><h3>Pilot to production at 1.8%</h3>
-<p><b>Problem:</b> The client was clear on format but not on content.</p>
-<p><b>What I did:</b> Ran scoping and domain research and wrote the guidelines.</p>
-<p><b>Result:</b> 1.8% defect rate in client audit, under 4% internally.</p></div>
-<div class="card"><h3>Quality built into the layers</h3>
-<p><b>What I do:</b> Design workflows as mutually exclusive layers, each with its own metrics, and QC tasks myself before scaling.</p>
-<p><b>Result:</b> When quality drops, I can trace it to one layer and retrain where mistakes occur.</p></div>
-</div></div></section>
-
-<section id="progression"><div class="wrap">
-<h2>Progression</h2>
-<p class="sub">Deccan AI · Nov 2024 – present</p>
-<div class="job"><div class="when">Aug 2026 – Present</div><h3>Project Manager · Head of SWAT / OTS</h3>
-<ul>
-<li>Product partner to Engineering and enabler for internal delivery teams, with a seat in sprint prioritization.</li>
-<li>Lead zero-to-one program stand-up: three dataset lines from concept to live, plus an adversarial multi-turn evaluation program from a standing start.</li>
-<li>Pilot-to-production dataset at a 1.8% client-audit defect rate.</li>
-</ul></div>
-<div class="job"><div class="when">Sep 2025 – Aug 2026</div><h3>Associate Project Manager</h3>
-<ul>
-<li>Rebuilt a 52,000-sample video SFT workflow: handling time from about 10 minutes to 1–2.</li>
-<li>Restored usable signal on a stalled Spatial Reasoning VLM program by fixing ambiguous ground truth.</li>
-<li>Turned an expert-gated marketplace pilot into work generalists could run, delivered on schedule.</li>
-</ul></div>
-<div class="job"><div class="when">Apr 2025 – Sep 2025</div><h3>Project Associate</h3>
-<ul>
-<li>Led training and QC design on a 10,000+ point STEM SFT production run delivered in three to four weeks.</li>
-<li>Built a standing internal contributor pool so recurring programs started from a trained baseline.</li>
-</ul></div>
-<div class="job"><div class="when">Nov 2024 – Apr 2025</div><h3>AI Annotator (Contract)</h3>
-<ul><li>Hands-on across RLHF, SFT and RAG, as a daily user of the tools I later helped improve.</li></ul></div>
+<section id="start"><div class="wrap story">
+<div class="num">1.0</div><h2>It started on the task surface</h2><p class="sub">Nov 2024, as a contract annotator</p>
+<p>I did not begin as a manager. I began as an AI annotator, working across RLHF, SFT and RAG tasks: producing data, auditing it, and reviewing other people's work. I was a daily user of the guidelines, the tools and the review steps that later became my job to design.</p>
+<p>That matters more than it sounds. When I read a guideline now, I read it the way a contributor does, on a deadline, with an unclear edge case in front of me. When I use an internal tool, I notice where it asks someone to guess.</p>
+<div class="pull">If you cannot produce one good sample yourself, you cannot yet write the guideline for it.</div>
+<p>I carried that rule into every role after. Before I scale a project, I sit on the floor and QC tasks myself. I need to see the cases before I can design anything around them.</p>
 </div></section>
 
-<section id="skills"><div class="wrap">
-<h2>Skills and tools</h2>
-<div class="skillrow"><b>Product</b><div class="chips"><span>Sprint prioritization</span><span>User feedback loops</span><span>Use cases and edge cases</span><span>Requirement scoping</span><span>Product adoption</span><span>Stakeholder alignment</span></div></div>
-<div class="skillrow"><b>Program and quality</b><div class="chips"><span>Program management</span><span>Workflow decomposition</span><span>Evaluation rubrics</span><span>Staged QC</span><span>Retraining design</span><span>SLA and P&amp;L management</span></div></div>
-<div class="skillrow"><b>Tools</b><div class="chips"><span>Slack</span><span>Google Sheets and Apps Script</span><span>Annotation platforms</span><span>Cursor</span><span>Claude</span></div></div>
-<p class="note"><b>Education:</b> M.Sc. Mathematics (2022–2024) and B.Sc. Mathematics (2019–2022), Amrita Vishwa Vidyapeetham. Research internships at IISER Thiruvananthapuram, Purdue University, IIT Hyderabad and IIT Guwahati.</p>
+<section id="range"><div class="wrap">
+<div class="num">2.0</div><h2>Operating range</h2><p class="sub">Log scale · select a point</p>
+<p>Volume is not a vanity number, because it changes the job. Below a thousand samples you can inspect everything, and the constraint is fidelity. Above fifty thousand, nothing is inspectable, and quality has to be built into the workflow itself. I have run both ends.</p>
+<div class="chart"><svg id="svg" viewBox="0 0 800 190" role="img" aria-label="Programs by volume on a log scale"></svg><div id="pt"></div></div>
+</div></section>
+
+<section id="seam"><div class="wrap">
+<div class="num">3.0</div><h2>The seam, in programs</h2><p class="sub">The middle box is the project job</p>
+<p>Research hands over an objective and a method. Contributors need steps, examples and a bar to hit. Someone has to build what sits between them, and keep rebuilding it as the research moves. That is what I do in delivery.</p>
+<div class="flow">
+<div class="box"><span class="lbl">Comes in</span><h3>An objective, under-specified</h3><p>The model and method are defined. The operational path often is not, and sometimes the ground truth isn't either.</p></div>
+<div class="arrow">→</div>
+<div class="box mid"><span class="lbl">What I build</span><h3>The execution system</h3><p>Guidelines, rubrics, layered workflows, staged QC, training, audit sampling, escalation paths.</p></div>
+<div class="arrow">→</div>
+<div class="box"><span class="lbl">Goes out</span><h3>Delivery that repeats</h3><p>Auditable output at a bar the research team can train on, on the client's date.</p></div>
+</div>
+<ul class="rules">
+<li><span class="n">3.1</span><span>When signal degrades, audit the <em>ground truth and the rubric</em> before questioning the research design. Most of the time the instruction layer drifted, not the science. On a stalled Spatial Reasoning VLM program, that was the root cause.</span></li>
+<li><span class="n">3.2</span><span>Past a certain volume, quality is a <em>design property of the workflow</em>, not an inspection activity. I design projects as mutually exclusive layers, each with its own metrics, so a failure traces to one layer.</span></li>
+<li><span class="n">3.3</span><span>When throughput falls short, look at <em>handling time before headcount</em>. More people on a slow loop is just a more expensive slow loop. That is how a video SFT run went from about 10 minutes per item to 1–2.</span></li>
+<li><span class="n">3.4</span><span>Some "we need an expert" problems are really "nobody has written the judgment down yet" problems. A marketplace pilot that looked expert-gated was delivered by generalists, once I wrote the knowledge down and trained to it.</span></li>
+</ul>
+</div></section>
+
+<section id="tool"><div class="wrap story">
+<div class="num">4.0</div><h2>Then the tool became the question</h2><p class="sub">Where the product work began</p>
+<p>As programs got bigger, I kept running into the same pattern. The delivery team was meant to use the internal product, but many people did not know how to use it in the most effective way. Good workflows were being slowed by tooling that nobody had shown them how to use well, and some of what the tool did not support had never reached the people building it.</p>
+<p>So I started closing that gap from both sides. I sit with the engineers to understand the system architecture, so I can say what is feasible and what is not, and translate delivery constraints, data flows and dependencies into requirements that make sense to them. On the other side, I became the default person who helps the delivery team navigate the workflows and structure them into layers, so the product is actually usable for them.</p>
+<div class="pull">After I stepped into this, internal product adoption rose, by an estimated 50–60%.</div>
+<p>In parallel, I took a seat in sprint prioritization every two to three weeks, alongside my delivery lead. I bring specific feedback on how a project manager would use a feature, the use cases, the edge cases, and which features are reasonable and user-friendly. Product has shipped features that came from those recommendations, and I was invited into product squads to keep contributing beyond my formal role.</p>
+</div></section>
+
+<section id="both"><div class="wrap story">
+<div class="num">5.0</div><h2>Why project and product are one job</h2><p class="sub">The thread</p>
+<p>It looks like two careers: one in running programs, one in shaping products. In practice they use the same instincts.</p>
+<ul class="rules">
+<li><span class="n">5.1</span><span><b>Start with the person doing the work.</b> A contributor with an unclear guideline and a delivery team with a confusing tool have the same problem.</span></li>
+<li><span class="n">5.2</span><span><b>Break it into layers you can measure.</b> A workflow, a QC system and a product rollout all get better when each layer has its own goal and metric.</span></li>
+<li><span class="n">5.3</span><span><b>Find the layer that failed, then fix that layer.</b> Not the whole thing, and not the people.</span></li>
+<li><span class="n">5.4</span><span><b>Carry the context across the table.</b> Delivery knows what breaks. Product and Engineering know what is possible. Someone has to speak both.</span></li>
+</ul>
+<p>That is what I want to do at a product company: make a user's journey simpler, take feedback seriously, and build the layer in between.</p>
+</div></section>
+
+<section id="programs"><div class="wrap">
+<div class="num">6.0</div><h2>Programs</h2><p class="sub">One capability applied to very different problems. Pick a lens.</p>
+<div class="tabs" id="tabs">
+<button class="tab on" data-f="all">All</button><button class="tab" data-f="Product">Product</button><button class="tab" data-f="Quality">Quality</button><button class="tab" data-f="Throughput">Throughput</button><button class="tab" data-f="Zero-to-one">Zero-to-one</button><button class="tab" data-f="Enablement">Enablement</button>
+</div>
+<div class="progs" id="progs"></div>
+</div></section>
+
+<section id="progression"><div class="wrap">
+<div class="num">7.0</div><h2>Progression</h2><p class="sub">Deccan AI · Nov 2024 – present</p>
+<div class="job"><div class="when">Aug 2026 – Present</div><div><h3>Project Manager · Head of SWAT / OTS</h3>
+<ul><li>Product partner to Engineering and enabler for internal delivery teams, with a seat in sprint prioritization.</li>
+<li>Lead SWAT/OTS, the function that stands up zero-to-one work: three dataset lines from concept to live (computer-use agent SFT, GUI screenshot-to-code, multi-turn instruction following).</li>
+<li>Delivered a prompt-engineering dataset from pilot to production at a 1.8% client-audit defect rate (under 4% internally).</li>
+<li>Scaled an adversarial multi-turn evaluation program from a standing start, with a pattern taxonomy and contributor checklist built from experiments.</li>
+<li>Set ownership and timeline conventions across Delivery, Product and ML.</li></ul></div></div>
+<div class="job"><div class="when">Sep 2025 – Aug 2026</div><div><h3>Associate Project Manager</h3>
+<ul><li>The production year: rebuilt a 52,000-sample video SFT run for throughput, delivering 200,000+ annotations in about three weeks.</li>
+<li>Took a stalled Spatial Reasoning VLM program back to usable signal by fixing ground truth.</li>
+<li>Delivered a marketplace pilot without the specialists it appeared to need.</li>
+<li>Ran two detail-critical pipelines to research fidelity: multi-image-to-video VLM and audio transcription with acoustic tagging.</li></ul></div></div>
+<div class="job"><div class="when">Apr 2025 – Sep 2025</div><div><h3>Project Associate</h3>
+<ul><li>Moved from doing the work to designing it. Led training and QC design on a 10,000+ point STEM SFT run delivered in three to four weeks.</li>
+<li>Built a standing internal contributor pool so recurring programs stopped starting from a cold search.</li></ul></div></div>
+<div class="job"><div class="when">Nov 2024 – Apr 2025</div><div><h3>AI Annotator <span class="mono" style="font-size:12px;color:var(--mute)">· contract</span></h3>
+<ul><li>Hands-on across RLHF, SFT, RAG, auditing and quality evaluation. Every workflow I have designed since is shaped by having sat on the other side of it first.</li></ul></div></div>
+</div></section>
+
+<section id="index"><div class="wrap">
+<div class="num">8.0</div><h2>Capability index</h2><p class="sub">The method column is the part that travels</p>
+<div class="tw"><table>
+<tr><th>Practice</th><th>Method</th><th>Where it showed up</th></tr>
+<tr><td>Product enablement</td><td>Workflow layers, guided adoption for internal teams</td><td>Internal delivery product</td></tr>
+<tr><td>Product feedback</td><td>Use cases, edge cases, sprint prioritization</td><td>Product squads</td></tr>
+<tr><td>Technical partnership</td><td>Architecture discussions, feasibility input</td><td>Engineering</td></tr>
+<tr><td>Quality design</td><td>Layered metrics, staged QC, audit sampling, retraining</td><td>Every program</td></tr>
+<tr><td>Throughput</td><td>Handling time before headcount</td><td>Video SFT</td></tr>
+<tr><td>Zero-to-one</td><td>Scoping, guidelines, first-pass workflows</td><td>SWAT/OTS</td></tr>
+<tr><td>Tools</td><td>Slack, Google Sheets and Apps Script, annotation platforms, Cursor, Claude</td><td>Daily</td></tr>
+</table></div>
+</div></section>
+
+<section id="education"><div class="wrap">
+<div class="num">8.5</div><h2>Education</h2>
+<p><b>M.Sc. Mathematics</b> — Amrita Vishwa Vidyapeetham, Coimbatore · 2022–2024<br><b>B.Sc. Mathematics</b> — Amrita Vishwa Vidyapeetham, Coimbatore · 2019–2022</p>
+<p>Research internships at IISER Thiruvananthapuram, Purdue University (algebraic topology), IIT Hyderabad and IIT Guwahati, 2021–2024. Four labs in three years is where the habit of arriving in an unfamiliar problem and getting useful fast came from.</p>
 </div></section>
 
 <section id="contact"><div class="wrap"><div class="cta">
-<h2>Let's talk about making products and programs work better for the people who use them.</h2>
-<p class="lead" style="font-size:16px">Open to Product Operations, Product Management and Program Management roles at product companies. Hyderabad or Bengaluru, on-site or remote.</p>
-<a class="btn main" href="mailto:sumadhura.aravapally@gmail.com">Email me</a>
-<a class="btn" href="https://linkedin.com/in/aravapalli-sumadhura">LinkedIn</a>
+<div class="num">9.0</div>
+<h2>Let's talk about the gap between what people intend and what the tool lets them do.</h2>
+<p>I'm open to Product Operations, Product Management and Program Management roles at product companies. The parts I like best are the back-and-forth with Engineering and ML, and making the user's journey simpler. Hyderabad or Bengaluru, on-site or remote.</p>
+<a class="btn main" href="mailto:sumadhura.aravapally@gmail.com">Email me</a><a class="btn" href="https://linkedin.com/in/aravapalli-sumadhura">LinkedIn</a>
 </div></div></section>
 
 <footer class="wrap">Aravapalli Sumadhura · Hyderabad, India · +91 99638 27556 · sumadhura.aravapally@gmail.com</footer>
+
+<script>
+var pts=[
+{v:15,t:"Research pilots",d:"Small pilots where I can inspect every sample. The constraint is fidelity and getting the ground truth right."},
+{v:1300,t:"Multi-image-to-video VLM",d:"About 1,300 research samples on a researcher-designed pipeline, with quality checkpoints built for that pipeline rather than a generic template."},
+{v:10000,t:"STEM SFT production run",d:"10,000+ data points delivered in three to four weeks. I led training and co-designed the QC architecture."},
+{v:52000,t:"Video SFT program",d:"52,000 samples. Handling time went from about 10 minutes to 1–2 per item by rebuilding the slow steps instead of adding people."},
+{v:200000,t:"Single production run",d:"200,000+ annotations delivered in about three weeks, with the quality bar held and no added headcount."}];
+var svg=document.getElementById('svg'),pt=document.getElementById('pt'),NS='http://www.w3.org/2000/svg';
+function X(v){return 50+(Math.log10(v)-Math.log10(10))/(Math.log10(300000)-Math.log10(10))*700}
+function el(n,a,txt){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(txt)e.textContent=txt;return e}
+svg.appendChild(el('line',{x1:50,x2:750,y1:110,y2:110,stroke:'#2a3560','stroke-width':2}));
+[10,100,1000,10000,100000].forEach(function(v){svg.appendChild(el('line',{x1:X(v),x2:X(v),y1:104,y2:116,stroke:'#556',}));svg.appendChild(el('text',{x:X(v),y:140,fill:'#98a3c2','font-size':12,'text-anchor':'middle','font-family':'monospace'},v>=1000?(v/1000)+'K':v))});
+pts.forEach(function(p,i){var g=el('g',{class:'dot',tabindex:0});var c=el('circle',{cx:X(p.v),cy:110,r:9,fill:'#7cc4ff'});g.appendChild(c);g.appendChild(el('text',{x:X(p.v),y:(i%2?80:92),fill:'#e6eaf5','font-size':12,'text-anchor':'middle','font-family':'monospace'},p.v>=1000?(p.v/1000)+'K':p.v));
+function sel(){document.querySelectorAll('.dot circle').forEach(function(x){x.setAttribute('fill','#7cc4ff');x.setAttribute('r',9)});c.setAttribute('fill','#b79cff');c.setAttribute('r',12);pt.innerHTML='<b>'+p.t+'</b><br>'+p.d}
+g.addEventListener('click',sel);g.addEventListener('keydown',function(e){if(e.key==='Enter')sel()});svg.appendChild(g)});
+pt.textContent='Select a point to see the program behind it.';
+
+var progs=[
+{t:"Product enablement for internal delivery teams",f:["Product","Enablement"],p:"The delivery team was meant to use the internal product but did not know how to use it most effectively.",a:"Defined workflows, structured them into layers and guided teams through them.",r:"Internal product adoption up an estimated 50–60%."},
+{t:"Feedback and sprint prioritization",f:["Product"],p:"Tools did not always match how project managers and contributors really work.",a:"Brought use cases, edge cases and user-friendly feature requests to sprint prioritization every 2–3 weeks.",r:"Product shipped features from my recommendations. Invited into product squads."},
+{t:"Feasibility bridge with Engineering",f:["Product"],p:"Delivery constraints and data flows were not reaching Product as usable requirements.",a:"Sat with engineers to understand the architecture, advised on what is feasible, translated needs into requirements.",r:"Clearer requirements and fewer approaches that did not hold up operationally."},
+{t:"Video SFT: 5–10x throughput",f:["Throughput","Quality"],p:"52,000 samples, 50+ annotators and a fixed client deadline.",a:"Looked at handling time before headcount and rebuilt the slow steps.",r:"About 10 minutes down to 1–2 per item. 200,000+ annotations in roughly three weeks."},
+{t:"Prompt-engineering dataset, pilot to production",f:["Quality","Zero-to-one"],p:"The client was firm on format but unclear on content.",a:"Ran scoping and domain research, then wrote guidelines teaching annotators to spot automatable manual tasks.",r:"1.8% defect rate in client audit, under 4% internally."},
+{t:"Adversarial multi-turn evaluation",f:["Zero-to-one","Quality"],p:"The objective was defined but the method was not.",a:"Ran the experiments myself, built a pattern taxonomy and contributor checklist, trained the pool and iterated with ML.",r:"Scaled from a standing start into a production program."},
+{t:"SWAT / OTS: three dataset lines",f:["Zero-to-one"],p:"New program types needed a first-pass workflow fast.",a:"Stood up computer-use agent SFT, GUI screenshot-to-code and multi-turn instruction following.",r:"Three lines from concept to live, plus workflows and training for new pilots."},
+{t:"Spatial Reasoning VLM recovery",f:["Quality"],p:"A research program had stalled on both throughput and quality.",a:"Diagnosed ambiguous ground truth, redefined it with ML research, rewrote guidelines and retrained the pool.",r:"Usable research signal restored."},
+{t:"Marketplace pilot without specialists",f:["Zero-to-one","Enablement"],p:"A pilot looked expert-gated and the timeline did not allow sourcing specialists.",a:"Researched the category, wrote structured guidelines and trained contributors until they met spec.",r:"Delivered on schedule with strong client feedback."},
+{t:"STEM SFT and a standing contributor pool",f:["Enablement","Quality"],p:"Mostly new contributors on a 10,000+ point run, and recurring work being re-sourced every time.",a:"Ran continuous training cycles and staged checks, then built a standing internal pool with documented onboarding.",r:"Quality held through the run. Later programs started from a trained baseline."}];
+var box=document.getElementById('progs');
+function draw(f){box.innerHTML='';progs.forEach(function(x){if(f!=='all'&&x.f.indexOf(f)<0)return;var d=document.createElement('div');d.className='prog';d.innerHTML='<h3>'+x.t+'</h3><p><b>Problem:</b> '+x.p+'</p><p><b>What I did:</b> '+x.a+'</p><p><b>Result:</b> '+x.r+'</p><div class="tags">'+x.f.map(function(t){return '<span class="chip">'+t+'</span>'}).join('')+'</div>';box.appendChild(d)})}
+draw('all');
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});b.classList.add('on');draw(b.dataset.f)});
+</script>
 </body>
 </html>
